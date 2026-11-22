@@ -2,9 +2,9 @@
  * MedicineBank — MansNU MBI
  * External Relations & Partnerships Controller (js/relations.js)
  *
- * Powers bilingual rendering (EN LTR / AR RTL), interactive Partnership Track selection,
- * 3-Step Collaboration Protocol, Official Relations Desk utilities, accessible form validation,
- * pluggable inquiry submission adapter, verified Affiliations Ledger, and Header Search integration.
+ * Powers interactive Partnership Track selection, 3-Step Collaboration Protocol,
+ * Official Relations Desk utilities, accessible form validation, pluggable inquiry
+ * submission adapter, verified Affiliations Ledger, and Header Search integration.
  */
 (function () {
   'use strict';
@@ -13,244 +13,23 @@
   var selectedTrackId = '';
   var lastSubmissionRecord = null;
 
-  var REL_I18N = {
-    en: {
-      'rel.pageTitle': 'MedicineBank — Partnerships & Institutional Relations | MansNU MBI',
-      'rel.hero.badge': 'Relations Sector · External Engagement',
-      'rel.hero.title': 'Partnerships & Institutional Relations',
-      'rel.hero.dek': 'Connecting Mansoura National University’s MedicineBank Initiative with universities, academic medical centers, research consortia, student unions, and institutional sponsors across Egypt and internationally.',
-      'rel.hero.ctaPrimary': 'Initiate a Partnership',
-      'rel.hero.ctaSecondary': 'Explore Tracks',
-
-      'rel.kpi1.label': 'Institutional Accreditation',
-      'rel.kpi1.value': 'MNU · Mar 2026',
-      'rel.kpi1.sub': 'Mansoura National University · Medicine, Pharmacy & Dentistry',
-
-      'rel.kpi2.label': 'Academic Cohort Reach',
-      'rel.kpi2.value': '3,179+ Students',
-      'rel.kpi2.sub': 'Cohorts 2–5 & 2,000+ Active Platform Learners',
-
-      'rel.kpi3.label': 'International & Media Reach',
-      'rel.kpi3.value': '450+ / 147K',
-      'rel.kpi3.sub': 'Intl Research Symposium Attendees · MedBank Records Plays',
-
-      'rel.kpi4.label': 'Relations Desk SLA',
-      'rel.kpi4.value': '48–72 Hours',
-      'rel.kpi4.sub': 'Structured Executive Board Review & Alignment Protocol',
-
-      'rel.tracks.eyebrow': 'Structured Collaboration Frameworks',
-      'rel.tracks.heading': 'Official Partnership Tracks',
-      'rel.tracks.sub': 'Select a partnership track below to pre-configure your institutional inquiry brief and connect directly with the corresponding MedicineBank directorate.',
-      'rel.tracks.selectedCta': 'Selected Track · Proceed to Brief',
-
-      'rel.protocol.eyebrow': 'Governance & Onboarding',
-      'rel.protocol.heading': '3-Step Institutional Collaboration Protocol',
-      'rel.protocol.sub': 'Every external engagement follows a transparent academic and institutional ratification process from initial scope brief to formal MoU execution.',
-
-      'rel.desk.eyebrow': 'Direct Institutional Channel',
-      'rel.desk.heading': 'Official Relations Desk & Partnership Brief',
-      'rel.desk.sub': 'Correspond directly with our External Relations Directorate or submit a structured partnership brief below for formal registration and leadership review.',
-      'rel.desk.cardBadge': 'Official Relations Desk',
-      'rel.desk.cardTitle': 'Direct Correspondence & Governance',
-      'rel.desk.cardDesc': 'For university memoranda of understanding, academic sponsorship prospectuses, or inter-university research alliances, contact our Relations Directorate directly.',
-      'rel.desk.emailLabel': 'Official Receiving Address',
-      'rel.desk.copyEmailBtn': 'Copy Official Email',
-      'rel.desk.copiedEmailBtn': 'Copied to Clipboard ✓',
-      'rel.desk.directMailBtn': 'Open in Mail Client',
-      'rel.desk.metaOfficeLabel': 'Campus Office',
-      'rel.desk.metaOfficeValue': 'Mansoura National University — Gamasa, Dakahlia, Egypt',
-      'rel.desk.metaAccredLabel': 'Institutional Standing',
-      'rel.desk.metaAccredValue': 'Accredited March 2026 · Uniting Medicine, Pharmacy & Dentistry',
-      'rel.desk.metaSlaLabel': 'Desk Response Window',
-      'rel.desk.metaSlaValue': '48–72 Business Hours (Sunday – Thursday)',
-      'rel.desk.socialsLabel': 'Verified Institutional Channels',
-      'rel.desk.briefTitle': 'Institutional Partnership Dossier',
-      'rel.desk.briefDesc': 'Print or save a formatted executive brief containing MedicineBank’s accreditation metrics, partnership tracks, and international affiliations ledger.',
-      'rel.desk.printBriefBtn': 'Print / Save Institutional Brief',
-
-      'rel.form.title': 'Submit a Partnership Inquiry Brief',
-      'rel.form.sub': 'All fields marked with an asterisk (*) are required for formal Relations Desk logging.',
-      'rel.form.orgNameLabel': 'Organization / Institution Name',
-      'rel.form.orgNamePlaceholder': 'e.g., Faculty of Medicine / Medical Student Association',
-      'rel.form.orgTypeLabel': 'Organization Type',
-      'rel.form.orgTypeDefault': 'Select organization type…',
-      'rel.form.orgTypeUniversity': 'University / Academic Faculty',
-      'rel.form.orgTypeUnion': 'Student Union / Medical Society',
-      'rel.form.orgTypeResearch': 'Research Institute / Group',
-      'rel.form.orgTypeHospital': 'Teaching Hospital / NGO',
-      'rel.form.orgTypeSponsor': 'Corporate Sponsor / MedTech',
-      'rel.form.orgTypeMedia': 'Conference / Media Partner',
-      'rel.form.repNameLabel': 'Representative Name & Role',
-      'rel.form.repNamePlaceholder': 'e.g., Dr. Ahmed Hassan — Director of External Affairs',
-      'rel.form.repEmailLabel': 'Official Email Address',
-      'rel.form.repEmailPlaceholder': 'name@institution.edu',
-      'rel.form.trackLabel': 'Partnership Track',
-      'rel.form.trackDefault': 'Select partnership track…',
-      'rel.form.trackAcademic': 'Track 01 · Academic & Research',
-      'rel.form.trackSponsorship': 'Track 02 · Sponsorship & Grants',
-      'rel.form.trackMedia': 'Track 03 · Events & Media',
-      'rel.form.trackAlliances': 'Track 04 · Student Alliances',
-      'rel.form.followUpLabel': 'Preferred Alignment Channel',
-      'rel.form.followUpEmail': 'Email Correspondence',
-      'rel.form.followUpCall': 'Virtual Alignment Call',
-      'rel.form.followUpCampus': 'On-Campus Meeting (MNU)',
-      'rel.form.scopeLabel': 'Proposed Scope & Objectives',
-      'rel.form.scopePlaceholder': 'Outline your proposed collaboration objectives, target cohorts or deliverables, estimated timeline, and institutional expectations (minimum 20 characters)...',
-      'rel.form.submitBtn': 'Generate & Dispatch Partnership Brief',
-      'rel.form.slaNote': 'Logged with an official MBI-REL reference code. Reviewed by the External Relations Directorate within 48–72 business hours.',
-
-      'rel.err.orgName': 'Please enter your organization or institution name.',
-      'rel.err.orgType': 'Please select an organization category.',
-      'rel.err.repName': 'Please enter the representative’s full name and institutional role.',
-      'rel.err.repEmail': 'Please enter a valid official email address (e.g., name@institution.edu).',
-      'rel.err.partnershipTrack': 'Please select a target partnership track.',
-      'rel.err.proposalScope': 'Please provide a clear scope description (at least 20 characters).',
-
-      'rel.success.title': 'Partnership Brief Logged & Ready for Dispatch',
-      'rel.success.desc': 'Your institutional inquiry has been assigned a formal reference ID and formatted below. Copy the dossier for your records or open the pre-addressed email draft to relations@medicinebank.org.',
-      'rel.success.copyBtn': 'Copy Formatted Summary',
-      'rel.success.copiedBtn': 'Summary Copied ✓',
-      'rel.success.mailBtn': 'Open Pre-Filled Email Draft',
-      'rel.success.resetBtn': 'Submit Another Inquiry',
-
-      'rel.affiliations.eyebrow': 'Verified Institutional Ledger',
-      'rel.affiliations.heading': 'Accreditation, International & Regional Relations',
-      'rel.affiliations.sub': 'Authentic institutional record of MedicineBank’s accreditation under Mansoura National University, active technical partnerships, completed multi-country symposia, and bilateral research agreements.',
-
-      'rel.toast.emailCopied': 'Official email copied: relations@medicinebank.org',
-      'rel.toast.trackSelected': 'Partnership track selected in the inquiry brief below.',
-      'rel.toast.inquiryLogged': 'Partnership brief generated. Reference ID: ',
-      'rel.toast.summaryCopied': 'Formatted partnership brief copied to clipboard.'
-    },
-    ar: {
-      'rel.pageTitle': 'مبادرة ميديسن بانك (MedicineBank) — الشراكات والعلاقات المؤسسية | جامعة المنصورة الأهلية',
-      'rel.hero.badge': 'قطاع العلاقات الخارجية · الشراكات المؤسسية',
-      'rel.hero.title': 'الشراكات والعلاقات المؤسسية والدولية',
-      'rel.hero.dek': 'بوابة التواصل المؤسسي الرسمية لربط مبادرة ميديسن بانك (MedicineBank) بجامعة المنصورة الأهلية مع الجامعات، والمراكز الطبية الأكاديمية، والمجموعات البحثية، والاتحادات الطلابية، والرعاة المؤسسيين محلياً ودولياً.',
-      'rel.hero.ctaPrimary': 'ابدأ طلب شراكة مؤسسية',
-      'rel.hero.ctaSecondary': 'استكشف مسارات الشراكة',
-
-      'rel.kpi1.label': 'الاعتماد المؤسسي الرسمي',
-      'rel.kpi1.value': 'معتمدة · مارس ٢٠٢٦',
-      'rel.kpi1.sub': 'جامعة المنصورة الأهلية · الطب والصيدلة والأسنان',
-
-      'rel.kpi2.label': 'النطاق الطلابي الأكاديمي',
-      'rel.kpi2.value': '+٣,١٧٩ طالب وطالبة',
-      'rel.kpi2.sub': 'الدفعات ٢–٥ وأكثر من ٢,٠٠٠ مستخدم نشط للمنصة',
-
-      'rel.kpi3.label': 'الحضور الدولي والانتشار الإعلامي',
-      'rel.kpi3.value': '+٤٥٠ مشارك / ١٤٧ ألف',
-      'rel.kpi3.sub': 'ندوة جامعة ليستر الدولية · استماعات بودكاست MedBank Records',
-
-      'rel.kpi4.label': 'معدل استجابة مكتب العلاقات',
-      'rel.kpi4.value': '٤٨–٧٢ ساعة عمل',
-      'rel.kpi4.sub': 'مراجعة المجلس التنفيذي وبروتوكول المواءمة المؤسسية',
-
-      'rel.tracks.eyebrow': 'أطر التعاون المؤسسي المعتمدة',
-      'rel.tracks.heading': 'مسارات الشراكة الرسمية',
-      'rel.tracks.sub': 'اختر مسار الشراكة المناسب أدناه لتحديد نطاق طلبك المؤسسي والتواصل المباشر مع الإدارة المختصة في مبادرة ميديسن بانك.',
-      'rel.tracks.selectedCta': 'تم اختيار المسار · انتقل لنموذج الشراكة',
-
-      'rel.protocol.eyebrow': 'الحوكمة وإجراءات الاعتماد',
-      'rel.protocol.heading': 'بروتوكول التعاون المؤسسي (٣ مراحل)',
-      'rel.protocol.sub': 'تخضع جميع الشراكات الخارجية لآلية تقييم ومصادقة أكاديمية ومؤسسية واضحة تبدأ من ملخص النطاق وحتى توقيع مذكرة التفاهم.',
-
-      'rel.desk.eyebrow': 'القناة المؤسسية المباشرة',
-      'rel.desk.heading': 'مكتب العلاقات الخارجية ونموذج الشراكة',
-      'rel.desk.sub': 'تواصل مباشرة مع إدارة العلاقات الخارجية عبر البريد الرسمي أو قدّم ملخص مقترح الشراكة أدناه لتسجيله وعرضه على المجلس التنفيذي.',
-      'rel.desk.cardBadge': 'مكتب العلاقات الخارجية الرسمي',
-      'rel.desk.cardTitle': 'المراسلات الرسمية والحوكمة',
-      'rel.desk.cardDesc': 'لمذكرات التفاهم الجامعية، أو ملفات الرعاية الأكاديمية، أو التحالفات البحثية بين الجامعات، يُرجى مراسلة إدارة العلاقات الخارجية مباشرة.',
-      'rel.desk.emailLabel': 'عنوان البريد الإلكتروني الرسمي للمراسلات',
-      'rel.desk.copyEmailBtn': 'نسخ البريد الرسمي',
-      'rel.desk.copiedEmailBtn': 'تم نسخ البريد الرسمي ✓',
-      'rel.desk.directMailBtn': 'فتح في تطبيق البريد',
-      'rel.desk.metaOfficeLabel': 'المقر الجامعي',
-      'rel.desk.metaOfficeValue': 'جامعة المنصورة الأهلية — جمصة، محافظة الدقهلية، مصر',
-      'rel.desk.metaAccredLabel': 'الصفة المؤسسية',
-      'rel.desk.metaAccredValue': 'معتمدة رسمياً (مارس ٢٠٢٦) · كليات الطب والصيدلة وطب الأسنان',
-      'rel.desk.metaSlaLabel': 'مدة الاستجابة الرسمية',
-      'rel.desk.metaSlaValue': '٤٨ إلى ٧٢ ساعة عمل (الأحد – الخميس)',
-      'rel.desk.socialsLabel': 'القنوات المؤسسية الموثقة',
-      'rel.desk.briefTitle': 'الملف التعريفي للشراكات المؤسسية',
-      'rel.desk.briefDesc': 'اطبع أو احفظ نسخة PDF رسمية من ملف الشراكات المتضمن مؤشرات الاعتماد ومسارات التعاون وسجل العلاقات الدولية.',
-      'rel.desk.printBriefBtn': 'طباعة / حفظ الملف المؤسسي (PDF)',
-
-      'rel.form.title': 'تقديم مقترح شراكة مؤسسية',
-      'rel.form.sub': 'جميع الحقول المسبوقة بعلامة (*) مطلوبة لتسجيل الطلب رسمياً لدى مكتب العلاقات الخارجية.',
-      'rel.form.orgNameLabel': 'اسم الجهة / المؤسسة / الجامعة',
-      'rel.form.orgNamePlaceholder': 'مثال: كلية الطب / الجمعية الطبية الطلابية',
-      'rel.form.orgTypeLabel': 'تصنيف الجهة',
-      'rel.form.orgTypeDefault': 'اختر تصنيف الجهة…',
-      'rel.form.orgTypeUniversity': 'جامعة / كلية أكاديمية',
-      'rel.form.orgTypeUnion': 'اتحاد طلابي / جمعية طبية',
-      'rel.form.orgTypeResearch': 'مركز بحثي / مبادرة علمية',
-      'rel.form.orgTypeHospital': 'مستشفى تعليمي / منظمة صحية',
-      'rel.form.orgTypeSponsor': 'راعي مؤسسي / شريك تقني',
-      'rel.form.orgTypeMedia': 'مؤتمر طبي / شريك إعلامي',
-      'rel.form.repNameLabel': 'اسم الممثل الرسمي والمنصب',
-      'rel.form.repNamePlaceholder': 'مثال: د. أحمد حسن — مدير العلاقات الخارجية',
-      'rel.form.repEmailLabel': 'البريد الإلكتروني الرسمي',
-      'rel.form.repEmailPlaceholder': 'name@institution.edu',
-      'rel.form.trackLabel': 'مسار الشراكة المستهدف',
-      'rel.form.trackDefault': 'اختر مسار الشراكة…',
-      'rel.form.trackAcademic': 'المسار ٠١ · التعاون الأكاديمي والبحثي',
-      'rel.form.trackSponsorship': 'المسار ٠٢ · الرعاية المؤسسية والمنح',
-      'rel.form.trackMedia': 'المسار ٠٣ · الفعاليات والإعلام',
-      'rel.form.trackAlliances': 'المسار ٠٤ · التحالفات الطلابية',
-      'rel.form.followUpLabel': 'آلية التواصل والمواءمة المفضلة',
-      'rel.form.followUpEmail': 'مراسلات البريد الرسمي',
-      'rel.form.followUpCall': 'اجتماع مواءمة افتراضي',
-      'rel.form.followUpCampus': 'اجتماع في مقر الجامعة (MNU)',
-      'rel.form.scopeLabel': 'النطاق المقترح والأهداف والمخرجات',
-      'rel.form.scopePlaceholder': 'وضّح أهداف التعاون المقترح، والفئة المستهدفة أو المخرجات المتوقعة، والإطار الزمني المبدئي (٢٠ حرفاً على الأقل)...',
-      'rel.form.submitBtn': 'إصدار وإرسال ملخص طلب الشراكة',
-      'rel.form.slaNote': 'يتم إصدار رقم مرجعي رسمي (MBI-REL) ومراجعة الطلب من قِبل إدارة العلاقات الخارجية خلال ٤٨–٧٢ ساعة عمل.',
-
-      'rel.err.orgName': 'يُرجى إدخال اسم الجهة أو المؤسسة.',
-      'rel.err.orgType': 'يُرجى اختيار تصنيف الجهة.',
-      'rel.err.repName': 'يُرجى إدخال اسم الممثل الرسمي ومنصبه الوظيفي.',
-      'rel.err.repEmail': 'يُرجى إدخال بريد إلكتروني رسمي صحيح (مثال: name@institution.edu).',
-      'rel.err.partnershipTrack': 'يُرجى اختيار مسار الشراكة المستهدف.',
-      'rel.err.proposalScope': 'يُرجى كتابة ملخص واضح لنطاق الشراكة والأهداف (٢٠ حرفاً على الأقل).',
-
-      'rel.success.title': 'تم تسجيل مقترح الشراكة وإعداد الملف الرسمي',
-      'rel.success.desc': 'تم تخصيص رقم مرجعي لطلبكم المؤسسي وتنسيق الملف الكامل أدناه. يمكنكم نسخ الملخص الرسمي أو فتح مسودة البريد الإلكتروني الموجهة إلى relations@medicinebank.org.',
-      'rel.success.copyBtn': 'نسخ ملخص الشراكة المنسق',
-      'rel.success.copiedBtn': 'تم نسخ الملخص ✓',
-      'rel.success.mailBtn': 'فتح مسودة البريد الرسمي',
-      'rel.success.resetBtn': 'تقديم طلب شراكة آخر',
-
-      'rel.affiliations.eyebrow': 'السجل المؤسسي الموثق',
-      'rel.affiliations.heading': 'الاعتماد الجامعي والعلاقات الدولية والإقليمية',
-      'rel.affiliations.sub': 'سجل موثق لاعتماد مبادرة ميديسن بانك بجامعة المنصورة الأهلية، والشراكات التقنية النشطة، والندوات الدولية المشتركة، والاتفاقيات البحثية.',
-
-      'rel.toast.emailCopied': 'تم نسخ البريد الرسمي: relations@medicinebank.org',
-      'rel.toast.trackSelected': 'تم تحديد مسار الشراكة في نموذج الطلب أدناه.',
-      'rel.toast.inquiryLogged': 'تم إصدار ملخص الشراكة بنجاح. الرقم المرجعي: ',
-      'rel.toast.summaryCopied': 'تم نسخ ملف الشراكة المنسق إلى الحافظة.'
-    }
+  var COPY = {
+    selectedCta: 'Selected Track · Proceed to Brief',
+    copyEmailBtn: 'Copy Official Email',
+    copiedEmailBtn: 'Copied to Clipboard ✓',
+    copySummaryBtn: 'Copy Formatted Summary',
+    copiedSummaryBtn: 'Summary Copied ✓',
+    errOrgName: 'Please enter your organization or institution name.',
+    errOrgType: 'Please select an organization category.',
+    errRepName: 'Please enter the representative’s full name and institutional role.',
+    errRepEmail: 'Please enter a valid official email address (e.g., name@institution.edu).',
+    errPartnershipTrack: 'Please select a target partnership track.',
+    errProposalScope: 'Please provide a clear scope description (at least 20 characters).',
+    toastEmailCopied: 'Official email copied: relations@medicinebank.org',
+    toastTrackSelected: 'Partnership track selected in the inquiry brief below.',
+    toastInquiryLogged: 'Partnership brief generated. Reference ID: ',
+    toastSummaryCopied: 'Formatted partnership brief copied to clipboard.'
   };
-
-  function getLang() {
-    if (window.MBI18n && typeof window.MBI18n.getLang === 'function') {
-      return window.MBI18n.getLang() === 'ar' ? 'ar' : 'en';
-    }
-    var htmlLang = document.documentElement.getAttribute('lang');
-    return htmlLang === 'ar' ? 'ar' : 'en';
-  }
-
-  function tr(key) {
-    var lang = getLang();
-    if (REL_I18N[lang] && REL_I18N[lang][key]) {
-      return REL_I18N[lang][key];
-    }
-    if (window.MBI18n && typeof window.MBI18n.t === 'function') {
-      var val = window.MBI18n.t(key);
-      if (val && val !== key) return val;
-    }
-    return (REL_I18N.en && REL_I18N.en[key]) || key;
-  }
 
   function escapeHtml(str) {
     if (window.MBChrome && typeof window.MBChrome.escapeHtml === 'function') {
@@ -325,44 +104,19 @@
     }
   }
 
-  function applyLocalTranslations() {
-    var lang = getLang();
-    var dict = REL_I18N[lang] || REL_I18N.en;
-
-    var nodes = document.querySelectorAll('[data-i18n^="rel."]');
-    for (var i = 0; i < nodes.length; i++) {
-      var key = nodes[i].getAttribute('data-i18n');
-      if (dict[key]) {
-        nodes[i].textContent = dict[key];
-      }
-    }
-
-    var placeholders = document.querySelectorAll('[data-i18n-placeholder^="rel."]');
-    for (var j = 0; j < placeholders.length; j++) {
-      var pKey = placeholders[j].getAttribute('data-i18n-placeholder');
-      if (dict[pKey]) {
-        placeholders[j].setAttribute('placeholder', dict[pKey]);
-      }
-    }
-  }
-
   function renderTracks() {
     var grid = document.getElementById('tracksGrid');
     if (!grid) return;
-    var lang = getLang();
     var tracks = CONFIG.TRACKS || [];
-    var arrow = lang === 'ar' ? '←' : '→';
 
     var html = tracks
       .map(function (track) {
         var isSelected = selectedTrackId === track.id;
-        var title = (track.title && track.title[lang]) || '';
-        var badge = (track.badge && track.badge[lang]) || '';
-        var desc = (track.desc && track.desc[lang]) || '';
-        var bullets = (track.bullets && track.bullets[lang]) || [];
-        var ctaText = isSelected
-          ? tr('rel.tracks.selectedCta')
-          : (track.cta && track.cta[lang]) || '';
+        var title = track.title || '';
+        var badge = track.badge || '';
+        var desc = track.desc || '';
+        var bullets = track.bullets || [];
+        var ctaText = isSelected ? COPY.selectedCta : track.cta || '';
 
         var bulletsHtml = bullets
           .map(function (b) {
@@ -403,9 +157,7 @@
           '">' +
           '<span>' +
           escapeHtml(ctaText) +
-          '</span> <span aria-hidden="true">' +
-          arrow +
-          '</span>' +
+          '</span> <span aria-hidden="true">→</span>' +
           '</button>' +
           '</div>' +
           '</article>'
@@ -440,7 +192,7 @@
     }
 
     if (shouldScroll) {
-      notifyToast(tr('rel.toast.trackSelected'));
+      notifyToast(COPY.toastTrackSelected);
       var deskSection = document.getElementById('inquiry-desk');
       if (deskSection) {
         scrollToWithHeaderOffset(deskSection);
@@ -457,23 +209,20 @@
   function renderProtocol() {
     var grid = document.getElementById('protocolGrid');
     if (!grid) return;
-    var lang = getLang();
     var steps = CONFIG.PROTOCOL || [];
 
     grid.innerHTML = steps
       .map(function (step) {
-        var title = (step.title && step.title[lang]) || '';
-        var desc = (step.desc && step.desc[lang]) || '';
         return (
           '<article class="protocol-step" role="listitem">' +
           '<div class="protocol-step__num">' +
           escapeHtml(step.num) +
           '</div>' +
           '<h3 class="protocol-step__title">' +
-          escapeHtml(title) +
+          escapeHtml(step.title || '') +
           '</h3>' +
           '<p class="protocol-step__desc">' +
-          escapeHtml(desc) +
+          escapeHtml(step.desc || '') +
           '</p>' +
           '</article>'
         );
@@ -484,15 +233,10 @@
   function renderAffiliations() {
     var grid = document.getElementById('affiliationsGrid');
     if (!grid) return;
-    var lang = getLang();
     var items = CONFIG.AFFILIATIONS || [];
 
     grid.innerHTML = items
       .map(function (item) {
-        var org = (item.org && item.org[lang]) || '';
-        var region = (item.region && item.region[lang]) || '';
-        var desc = (item.desc && item.desc[lang]) || '';
-        var statusLabel = (item.statusLabel && item.statusLabel[lang]) || '';
         var statusClass = 'status-pill--' + (item.status || 'active');
 
         return (
@@ -505,17 +249,17 @@
           '<span class="status-pill ' +
           escapeHtml(statusClass) +
           '">' +
-          escapeHtml(statusLabel) +
+          escapeHtml(item.statusLabel || '') +
           '</span>' +
           '</div>' +
           '<h3 class="affiliation-card__org">' +
-          escapeHtml(org) +
+          escapeHtml(item.org || '') +
           '</h3>' +
           '<div class="affiliation-card__region">' +
-          escapeHtml(region) +
+          escapeHtml(item.region || '') +
           '</div>' +
           '<p class="affiliation-card__desc">' +
-          escapeHtml(desc) +
+          escapeHtml(item.desc || '') +
           '</p>' +
           '</article>'
         );
@@ -557,38 +301,7 @@
   }
 
   function buildSummaryDossier(record) {
-    var lang = getLang();
     var contactEmail = CONFIG.CONTACT_EMAIL || 'relations@medicinebank.org';
-
-    if (lang === 'ar') {
-      return [
-        '============================================================',
-        'مبادرة ميديسن بانك (MEDICINEBANK) — جامعة المنصورة الأهلية',
-        'ملف مقترح شراكة مؤسسية · مكتب العلاقات الخارجية',
-        '============================================================',
-        'الرقم المرجعي       : ' + record.refId,
-        'تاريخ التسجيل       : ' + record.dateIso,
-        'جهة الاستلام        : ' + contactEmail,
-        '------------------------------------------------------------',
-        '١. بيانات الجهة والممثل الرسمي',
-        '------------------------------------------------------------',
-        'اسم الجهة / المؤسسة : ' + record.orgName,
-        'تصنيف الجهة        : ' + record.orgTypeLabel,
-        'الممثل الرسمي       : ' + record.repName,
-        'البريد الرسمي       : ' + record.repEmail,
-        '------------------------------------------------------------',
-        '٢. إطار الشراكة وآلية المواءمة',
-        '------------------------------------------------------------',
-        'مسار الشراكة        : ' + record.trackLabel,
-        'آلية المتابعة       : ' + record.followUpLabel,
-        '------------------------------------------------------------',
-        '٣. النطاق المقترح والأهداف والمخرجات',
-        '------------------------------------------------------------',
-        record.proposalScope,
-        '============================================================',
-        'مكتب العلاقات الخارجية · معتمدة بجامعة المنصورة الأهلية (مارس ٢٠٢٦)'
-      ].join('\n');
-    }
 
     return [
       '============================================================',
@@ -712,38 +425,38 @@
 
     var orgName = orgNameEl ? orgNameEl.value.trim() : '';
     if (!orgName) {
-      setFieldError(orgNameEl, tr('rel.err.orgName'));
+      setFieldError(orgNameEl, COPY.errOrgName);
       firstInvalid = firstInvalid || orgNameEl;
     }
 
     var orgType = orgTypeEl ? orgTypeEl.value.trim() : '';
     if (!orgType) {
-      setFieldError(orgTypeEl, tr('rel.err.orgType'));
+      setFieldError(orgTypeEl, COPY.errOrgType);
       firstInvalid = firstInvalid || orgTypeEl;
     }
 
     var repName = repNameEl ? repNameEl.value.trim() : '';
     if (!repName) {
-      setFieldError(repNameEl, tr('rel.err.repName'));
+      setFieldError(repNameEl, COPY.errRepName);
       firstInvalid = firstInvalid || repNameEl;
     }
 
     var repEmail = repEmailEl ? repEmailEl.value.trim() : '';
     var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!repEmail || !emailRegex.test(repEmail)) {
-      setFieldError(repEmailEl, tr('rel.err.repEmail'));
+      setFieldError(repEmailEl, COPY.errRepEmail);
       firstInvalid = firstInvalid || repEmailEl;
     }
 
     var trackId = trackEl ? trackEl.value.trim() : '';
     if (!trackId) {
-      setFieldError(trackEl, tr('rel.err.partnershipTrack'));
+      setFieldError(trackEl, COPY.errPartnershipTrack);
       firstInvalid = firstInvalid || trackEl;
     }
 
     var proposalScope = scopeEl ? scopeEl.value.trim() : '';
     if (!proposalScope || proposalScope.length < 20) {
-      setFieldError(scopeEl, tr('rel.err.proposalScope'));
+      setFieldError(scopeEl, COPY.errProposalScope);
       firstInvalid = firstInvalid || scopeEl;
     }
 
@@ -800,7 +513,7 @@
       scrollToWithHeaderOffset(deskSection);
     }
 
-    notifyToast(tr('rel.toast.inquiryLogged') + refId);
+    notifyToast(COPY.toastInquiryLogged + refId);
   }
 
   function resetInquiryForm() {
@@ -838,7 +551,6 @@
         .toLowerCase();
       if (!q) return [];
 
-      var lang = getLang();
       var results = [];
 
       // 1. Search Partnership Tracks
@@ -847,22 +559,18 @@
         var hay = [
           track.id,
           track.code,
-          track.title && track.title.en,
-          track.title && track.title.ar,
-          track.badge && track.badge.en,
-          track.badge && track.badge.ar,
-          track.desc && track.desc.en,
-          track.desc && track.desc.ar,
-          ((track.bullets && track.bullets.en) || []).join(' '),
-          ((track.bullets && track.bullets.ar) || []).join(' ')
+          track.title,
+          track.badge,
+          track.desc,
+          (track.bullets || []).join(' ')
         ]
           .join(' ')
           .toLowerCase();
 
         if (hay.indexOf(q) !== -1) {
-          var title = (track.title && track.title[lang]) || '';
-          var desc = (track.desc && track.desc[lang]) || '';
-          var cat = (track.badge && track.badge[lang]) || 'Partnership Track';
+          var title = track.title || '';
+          var desc = track.desc || '';
+          var cat = track.badge || 'Partnership Track';
           results.push({
             id: 'track-' + track.id,
             title: title,
@@ -886,20 +594,12 @@
       // 2. Search Collaboration Protocol
       var steps = CONFIG.PROTOCOL || [];
       steps.forEach(function (step) {
-        var hay = [
-          step.num,
-          step.title && step.title.en,
-          step.title && step.title.ar,
-          step.desc && step.desc.en,
-          step.desc && step.desc.ar
-        ]
-          .join(' ')
-          .toLowerCase();
+        var hay = [step.num, step.title, step.desc].join(' ').toLowerCase();
 
         if (hay.indexOf(q) !== -1) {
-          var title = step.num + ' · ' + ((step.title && step.title[lang]) || '');
-          var desc = (step.desc && step.desc[lang]) || '';
-          var cat = lang === 'ar' ? 'بروتوكول التعاون' : 'Collaboration Protocol';
+          var title = step.num + ' · ' + (step.title || '');
+          var desc = step.desc || '';
+          var cat = 'Collaboration Protocol';
           results.push({
             id: 'protocol-' + step.num,
             title: title,
@@ -923,24 +623,14 @@
       // 3. Search Affiliations Ledger
       var affiliations = CONFIG.AFFILIATIONS || [];
       affiliations.forEach(function (aff) {
-        var hay = [
-          aff.id,
-          aff.org && aff.org.en,
-          aff.org && aff.org.ar,
-          aff.region && aff.region.en,
-          aff.region && aff.region.ar,
-          aff.desc && aff.desc.en,
-          aff.desc && aff.desc.ar,
-          aff.statusLabel && aff.statusLabel.en,
-          aff.statusLabel && aff.statusLabel.ar
-        ]
+        var hay = [aff.id, aff.org, aff.region, aff.desc, aff.statusLabel]
           .join(' ')
           .toLowerCase();
 
         if (hay.indexOf(q) !== -1) {
-          var title = (aff.org && aff.org[lang]) || '';
-          var desc = (aff.desc && aff.desc[lang]) || '';
-          var cat = (aff.statusLabel && aff.statusLabel[lang]) || 'Affiliation';
+          var title = aff.org || '';
+          var desc = aff.desc || '';
+          var cat = aff.statusLabel || 'Affiliation';
           results.push({
             id: 'aff-' + aff.id,
             title: title,
@@ -954,7 +644,7 @@
             badge: cat,
             tag: cat,
             type: cat,
-            meta: (aff.region && aff.region[lang]) || cat,
+            meta: aff.region || cat,
             href: '#affiliations',
             url: '#affiliations'
           });
@@ -1007,10 +697,10 @@
       copyEmailBtn.addEventListener('click', function () {
         var email = CONFIG.CONTACT_EMAIL || 'relations@medicinebank.org';
         copyToClipboard(email).then(function () {
-          notifyToast(tr('rel.toast.emailCopied'));
-          copyEmailBtn.textContent = tr('rel.desk.copiedEmailBtn');
+          notifyToast(COPY.toastEmailCopied);
+          copyEmailBtn.textContent = COPY.copiedEmailBtn;
           setTimeout(function () {
-            copyEmailBtn.textContent = tr('rel.desk.copyEmailBtn');
+            copyEmailBtn.textContent = COPY.copyEmailBtn;
           }, 2400);
         });
       });
@@ -1053,10 +743,10 @@
         var summaryBox = document.getElementById('inquirySummaryBox');
         var text = summaryBox ? summaryBox.textContent : '';
         copyToClipboard(text).then(function () {
-          notifyToast(tr('rel.toast.summaryCopied'));
-          copySummaryBtn.textContent = tr('rel.success.copiedBtn');
+          notifyToast(COPY.toastSummaryCopied);
+          copySummaryBtn.textContent = COPY.copiedSummaryBtn;
           setTimeout(function () {
-            copySummaryBtn.textContent = tr('rel.success.copyBtn');
+            copySummaryBtn.textContent = COPY.copySummaryBtn;
           }, 2400);
         });
       });
@@ -1067,20 +757,6 @@
     if (resetInquiryBtn) {
       resetInquiryBtn.addEventListener('click', resetInquiryForm);
     }
-
-    // 8. Language change listener
-    window.addEventListener('mb-lang-changed', function () {
-      applyLocalTranslations();
-      renderTracks();
-      renderProtocol();
-      renderAffiliations();
-      if (lastSubmissionRecord) {
-        var summaryBox = document.getElementById('inquirySummaryBox');
-        var newSummary = buildSummaryDossier(lastSubmissionRecord);
-        if (summaryBox) summaryBox.textContent = newSummary;
-        dispatchViaAdapter(lastSubmissionRecord, newSummary);
-      }
-    });
   }
 
   function hydrateDeskConfig() {
@@ -1102,26 +778,7 @@
   }
 
   function init() {
-    if (window.MBI18n && typeof window.MBI18n.registerTranslations === 'function') {
-      try {
-        window.MBI18n.registerTranslations(REL_I18N);
-        if (
-          typeof window.MBI18n.t === 'function' &&
-          window.MBI18n.t('rel.hero.title') === 'rel.hero.title'
-        ) {
-          window.MBI18n.registerTranslations('en', REL_I18N.en);
-          window.MBI18n.registerTranslations('ar', REL_I18N.ar);
-        }
-        if (typeof window.MBI18n.applyTranslations === 'function') {
-          window.MBI18n.applyTranslations();
-        }
-      } catch (e) {
-        // Fallback to local translation applicator
-      }
-    }
-
     hydrateDeskConfig();
-    applyLocalTranslations();
     renderTracks();
     renderProtocol();
     renderAffiliations();

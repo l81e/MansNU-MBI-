@@ -2,7 +2,7 @@
    MedicineBank Initiative (MansNU-MBI) — Sector Pages Editorial Stylesheet
    Covers Logistics Hub (logistics.html) & External Relations (relations.html).
    Designed with academic/institutional gravitas (Lancet / Oxford / Ivy League),
-   adaptive Light & Dark themes, full RTL support, and zero horizontal overflow
+   adaptive Light & Dark themes, and zero horizontal overflow
    down to 320px viewports.
    ========================================================================== */
 
@@ -29,20 +29,21 @@
 
 .sector-hero {
   position: relative;
-  background-color: var(--surface-bg);
+  background: var(--page-bg);
+  border-top: none;
   border-bottom: 1px solid var(--divider);
   padding: 54px 0 46px;
   overflow: hidden;
 }
 
 .sector-hero--logistics {
-  border-top: 3px solid var(--champagne);
-  background-image: linear-gradient(180deg, rgba(175, 137, 67, 0.055) 0%, rgba(175, 137, 67, 0) 240px);
+  border-top: none;
+  background: var(--page-bg);
 }
 
 .sector-hero--relations {
-  border-top: 3px solid var(--orange);
-  background-image: linear-gradient(180deg, rgba(224, 90, 30, 0.055) 0%, rgba(224, 90, 30, 0) 240px);
+  border-top: none;
+  background: var(--page-bg);
 }
 
 @media (max-width: 640px) {
@@ -372,7 +373,14 @@ body.theme-dark .mb-btn--primary-log:hover {
   letter-spacing: 0.03em;
   line-height: 1.25;
   white-space: nowrap;
+  max-width: 100%;
   border: 1px solid transparent;
+}
+
+@media (max-width: 480px) {
+  .status-pill {
+    white-space: normal;
+  }
 }
 
 .status-pill::before {
@@ -931,7 +939,8 @@ body.theme-dark .filter-pill[aria-pressed="true"] {
 }
 
 .track-card__list {
-  padding-inline-start: 18px;
+  list-style: disc;
+  padding-left: 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1426,7 +1435,6 @@ textarea.form-control {
   .site-header,
   .secondary-nav,
   .burger-menu,
-  .burger-backdrop,
   .search-overlay,
   .skip-link,
   .sector-hero__actions,

@@ -1,6 +1,6 @@
 /**
  * MedicineBank Initiative (MansNU-MBI) — Shared Institutional Chrome Controller
- * Exposes window.MBChrome = { applyTheme, openModal, closeModal, showToast, registerSearchProvider, escapeHtml }
+ * Exposes window.MBChrome = { applyTheme, openModal, closeModal, showToast, registerSearchProvider, escapeHtml, scrollToAnchorTarget }
  */
 (function () {
   'use strict';
@@ -10,6 +10,7 @@
 
   var searchProviders = [];
   var searchDebounceTimer = null;
+  var defaultSearchPromptHtml = '';
   var toastTimer = null;
   var lastFocusedBeforeModal = null;
 
@@ -86,27 +87,12 @@
     document.body.classList.toggle('modal-open', Boolean(openModalEl));
   }
 
-  function ensureBurgerBackdrop() {
-    var backdrop = document.querySelector('.burger-backdrop');
-    if (!backdrop && document.body) {
-      backdrop = document.createElement('div');
-      backdrop.className = 'burger-backdrop';
-      backdrop.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(backdrop);
-      backdrop.addEventListener('click', function () {
-        closeBurgerMenu();
-      });
-    }
-    return backdrop;
-  }
-
   function openBurgerMenu() {
     var burgerBtn = document.getElementById('burgerBtn');
     var burgerMenu = document.getElementById('burgerMenu');
     if (!burgerMenu) return;
 
     closeSearchOverlay();
-    var backdrop = ensureBurgerBackdrop();
 
     burgerMenu.classList.add('open');
     burgerMenu.removeAttribute('hidden');
@@ -115,16 +101,12 @@
       burgerBtn.classList.add('open');
       burgerBtn.setAttribute('aria-expanded', 'true');
     }
-    if (backdrop) {
-      backdrop.classList.add('open');
-    }
     syncBodyScrollLock();
   }
 
   function closeBurgerMenu() {
     var burgerBtn = document.getElementById('burgerBtn');
     var burgerMenu = document.getElementById('burgerMenu');
-    var backdrop = document.querySelector('.burger-backdrop');
 
     if (burgerMenu) {
       burgerMenu.classList.remove('open');
@@ -133,9 +115,6 @@
     if (burgerBtn) {
       burgerBtn.classList.remove('open');
       burgerBtn.setAttribute('aria-expanded', 'false');
-    }
-    if (backdrop) {
-      backdrop.classList.remove('open');
     }
     syncBodyScrollLock();
   }
@@ -150,30 +129,15 @@
     }
   }
 
-  function getI18nText(key, fallback) {
-    if (window.MBI18n && typeof window.MBI18n.t === 'function') {
-      return window.MBI18n.t(key, fallback);
-    }
-    return fallback;
-  }
-
-  function getCurrentLang() {
-    if (window.MBI18n && typeof window.MBI18n.getLang === 'function') {
-      return window.MBI18n.getLang();
-    }
-    return document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
-  }
-
   function collectSearchResults(query) {
     var cleanQuery = String(query || '').trim();
-    var lang = getCurrentLang();
     var results = [];
 
     for (var i = 0; i < searchProviders.length; i++) {
       var provider = searchProviders[i];
       try {
         if (typeof provider === 'function') {
-          var items = provider(cleanQuery, lang);
+          var items = provider(cleanQuery);
           if (Array.isArray(items)) {
             results = results.concat(items);
           }
@@ -212,28 +176,15 @@
     var cleanQuery = String(query || '').trim();
     if (!cleanQuery) {
       container.innerHTML =
-        '<div class="search-prompt" data-i18n="chrome.searchPrompt">' +
-        escapeHtml(
-          getI18nText(
-            'chrome.searchPrompt',
-            'Type above to search MedicineBank platforms, resources, and institutional programs.'
-          )
-        ) +
-        '</div>';
+        defaultSearchPromptHtml ||
+        '<div class="newsletter-state">Start typing to search MedicineBank platforms, resources, and institutional programs.</div>';
       return;
     }
 
     var results = collectSearchResults(cleanQuery);
     if (!results.length) {
       container.innerHTML =
-        '<div class="search-empty" data-i18n="chrome.searchNoResults">' +
-        escapeHtml(
-          getI18nText(
-            'chrome.searchNoResults',
-            'No matching results found. Try another keyword.'
-          )
-        ) +
-        '</div>';
+        '<div class="newsletter-state search-empty">No matching results found. Try another keyword.</div>';
       return;
     }
 
@@ -472,28 +423,7 @@
       });
     }
 
-    // 2. Wire language toggles (#headerLangBtn & .lang-pill)
-    var headerLangBtns = document.querySelectorAll('#headerLangBtn, .lang-header-btn');
-    for (var l = 0; l < headerLangBtns.length; l++) {
-      headerLangBtns[l].addEventListener('click', function () {
-        if (window.MBI18n && typeof window.MBI18n.setLang === 'function') {
-          var nextLang = window.MBI18n.getLang() === 'ar' ? 'en' : 'ar';
-          window.MBI18n.setLang(nextLang);
-        }
-      });
-    }
-
-    var langPills = document.querySelectorAll('.lang-pill');
-    for (var lp = 0; lp < langPills.length; lp++) {
-      langPills[lp].addEventListener('click', function (e) {
-        var targetLang = e.currentTarget.getAttribute('data-lang');
-        if (targetLang && window.MBI18n && typeof window.MBI18n.setLang === 'function') {
-          window.MBI18n.setLang(targetLang);
-        }
-      });
-    }
-
-    // 3. Wire Burger Menu (#burgerBtn / #burgerMenu)
+    // 2. Wire Burger Menu (#burgerBtn / #burgerMenu)
     var burgerBtn = document.getElementById('burgerBtn');
     var burgerMenu = document.getElementById('burgerMenu');
     if (burgerBtn) {
@@ -503,7 +433,6 @@
       });
     }
     if (burgerMenu) {
-      ensureBurgerBackdrop();
       var menuLinks = burgerMenu.querySelectorAll('a[href]');
       for (var ml = 0; ml < menuLinks.length; ml++) {
         menuLinks[ml].addEventListener('click', function () {
@@ -512,11 +441,16 @@
       }
     }
 
-    // 4. Wire Search Overlay (#searchBtn / #searchOverlay / #searchCloseBtn / #searchInput)
+    // 3. Wire Search Overlay (#searchBtn / #searchOverlay / #searchCloseBtn / #searchInput)
     var searchBtn = document.getElementById('searchBtn');
     var searchOverlay = document.getElementById('searchOverlay');
     var searchCloseBtn = document.getElementById('searchCloseBtn');
     var searchInput = document.getElementById('searchInput');
+    var searchResultsEl = document.getElementById('searchResults');
+
+    if (searchResultsEl && searchResultsEl.innerHTML.trim()) {
+      defaultSearchPromptHtml = searchResultsEl.innerHTML;
+    }
 
     if (searchBtn) {
       searchBtn.addEventListener('click', function (e) {
@@ -548,7 +482,7 @@
       });
     }
 
-    // 5. Wire Modal backdrops & close buttons via delegation
+    // 4. Wire Modal backdrops & close buttons via delegation
     document.addEventListener('click', function (e) {
       var closeTrigger = e.target.closest('.modal-close, [data-modal-close]');
       if (closeTrigger) {
@@ -572,7 +506,7 @@
       }
     });
 
-    // 6. Wire Escape key to close modals, search overlay, or burger menu
+    // 5. Wire Escape key to close modals, search overlay, or burger menu
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.keyCode === 27) {
         var activeModal = document.querySelector(
@@ -594,13 +528,6 @@
         }
       }
     });
-
-    // 7. Re-render search results if language changes while search overlay is open
-    window.addEventListener('mb-lang-changed', function () {
-      if (searchOverlay && searchOverlay.classList.contains('open')) {
-        renderSearchResults(searchInput ? searchInput.value : '');
-      }
-    });
   }
 
   if (document.readyState === 'loading') {
@@ -616,9 +543,10 @@
     showToast: showToast,
     registerSearchProvider: registerSearchProvider,
     escapeHtml: escapeHtml,
+    scrollToAnchorTarget: scrollToAnchorTarget,
+    scrollToAnchor: scrollToAnchorTarget,
     openSearch: openSearchOverlay,
     closeSearch: closeSearchOverlay,
-    closeBurgerMenu: closeBurgerMenu,
-    scrollToAnchor: scrollToAnchorTarget
+    closeBurgerMenu: closeBurgerMenu
   };
 })();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="IMG_8013.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@300;400;700;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mb-shared.css">
   <link rel="stylesheet" href="css/sectors.css">
 </head>
@@ -16,135 +16,95 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('mb_theme');
+        var saved = localStorage.getItem('mb_theme');
         document.body.classList.remove('theme-light', 'theme-dark');
-        document.body.classList.add(savedTheme === 'theme-dark' ? 'theme-dark' : 'theme-light');
-        var savedLang = localStorage.getItem('mb_lang');
-        if (savedLang === 'ar') {
-          document.documentElement.lang = 'ar';
-          document.documentElement.dir = 'rtl';
-        } else {
-          document.documentElement.lang = 'en';
-          document.documentElement.dir = 'ltr';
-        }
+        document.body.classList.add(saved === 'theme-dark' ? 'theme-dark' : 'theme-light');
       } catch (e) {}
     })();
   </script>
 
-  <a class="skip-link" href="#mainContent" data-i18n="chrome.skipToContent">Skip to main content</a>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-  <!-- Top Institutional Header -->
+  <!-- HEADER -->
   <header class="site-header">
-    <a href="index.html" class="logo" aria-label="MedicineBank Home">
-      <img src="IMG_8013.png" alt="MedicineBank — MansNU MBI">
+    <a href="index.html" class="logo">
+      <img src="IMG_8013.png" alt="MedicineBank" />
     </a>
     <div class="header-right">
-      <button type="button" id="headerLangBtn" class="lang-header-btn" aria-label="Switch language">عربي</button>
-      <button type="button" id="searchBtn" class="search-btn" aria-label="Search MedicineBank" data-i18n-aria="chrome.searchPlaceholder">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+      <button class="search-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button type="button" id="burgerBtn" class="burger-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="burgerMenu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="burger-btn" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Live Header Search Overlay -->
-  <div id="searchOverlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="Search MedicineBank platforms" aria-hidden="true">
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
     <div class="search-top">
       <div class="search-input-wrap">
-        <label for="searchInput" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" data-i18n="chrome.searchPlaceholder">Search MedicineBank platforms and tools</label>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="search" id="searchInput" data-i18n-placeholder="chrome.searchPlaceholder" placeholder="Search MedicineBank platforms, tools, or tracks…" autocomplete="off">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search Logistics platforms & tools..." autocomplete="off">
       </div>
-      <button type="button" id="searchCloseBtn" class="search-close-btn" aria-label="Close search">&times;</button>
+      <button class="search-close-btn" id="searchCloseBtn" type="button" aria-label="Close search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <div id="searchResults" class="search-results">
-      <p class="search-prompt" data-i18n="chrome.searchPrompt">Type to search across MedicineBank platforms and resources…</p>
+    <div class="search-results" id="searchResults">
+      <div class="newsletter-state">Start typing to search across MedicineBank Logistics platforms &amp; tools.</div>
     </div>
   </div>
 
-  <!-- Slide-out Burger Menu -->
-  <aside id="burgerMenu" class="burger-menu" aria-label="Site navigation drawer" aria-hidden="true">
+  <!-- BURGER MENU PANEL -->
+  <nav class="burger-menu" id="burgerMenu" aria-label="Main menu">
     <div class="menu-account">
-      <a id="acctSignedOut" href="https://medicinebank.org/login.php" class="menu-account-signed-out">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span data-i18n="chrome.signIn">Sign In / Register</span>
+      <a class="menu-account-signed-out" id="acctSignedOut" href="https://medicinebank.org/login.php">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Sign in
       </a>
     </div>
 
-    <div class="menu-section-label" data-i18n="chrome.appearance">Appearance</div>
-    <div class="theme-toggle-row" role="group" aria-label="Theme selection">
-      <button type="button" class="theme-pill active" data-theme="theme-light" data-i18n="chrome.light">Light</button>
-      <button type="button" class="theme-pill" data-theme="theme-dark" data-i18n="chrome.dark">Dark</button>
+    <div class="menu-section-label">Appearance</div>
+    <div class="theme-toggle-row">
+      <button class="theme-pill active" data-theme="theme-light" type="button">Light</button>
+      <button class="theme-pill" data-theme="theme-dark" type="button">Dark</button>
     </div>
-
-    <div class="menu-section-label" data-i18n="chrome.language">Language</div>
-    <div class="lang-toggle-row" role="group" aria-label="Language selection">
-      <button type="button" class="lang-pill active" data-lang="en">English</button>
-      <button type="button" class="lang-pill" data-lang="ar">العربية</button>
-    </div>
-
     <hr>
 
-    <a href="index.html" data-i18n="chrome.home">Home</a>
-    <a href="logistics.html" aria-current="page" data-i18n="nav.logistics">Logistics</a>
-    <a href="relations.html" data-i18n="nav.relations">Relations</a>
-    <a href="index.html#newsletter" data-i18n="chrome.newsletter">Newsletter</a>
-
+    <a href="index.html#newsletter">Newsletter</a>
+    <a href="https://medicinebank.org/profile.php">My Profile</a>
+    <a href="https://medicinebank.org/saved.php">Saved Articles</a>
     <hr>
 
-    <div class="menu-section-label" data-i18n="chrome.quickLinks">Quick Links</div>
-    <a href="https://medicinebank.org/membership.php" class="menu-quicklink">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-        <circle cx="9" cy="7" r="4"></circle>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-      </svg>
-      <span data-i18n="chrome.membership">Membership</span>
+    <div class="menu-section-label">Quick Links</div>
+    <a class="menu-quicklink" href="https://medicinebank.org/membership.php">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Membership
     </a>
-    <a href="https://medicinebank.org/calendar.php" class="menu-quicklink">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="16" y1="2" x2="16" y2="6"></line>
-        <line x1="8" y1="2" x2="8" y2="6"></line>
-        <line x1="3" y1="10" x2="21" y2="10"></line>
-      </svg>
-      <span data-i18n="chrome.calendar">Calendar</span>
+    <a class="menu-quicklink" href="https://medicinebank.org/calendar.php">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Calendar
     </a>
-    <a href="https://medicinebank.org/scope.php" class="menu-quicklink">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"></circle>
-        <circle cx="12" cy="12" r="6"></circle>
-        <circle cx="12" cy="12" r="2"></circle>
-      </svg>
-      <span data-i18n="chrome.scope">Scope</span>
+    <a class="menu-quicklink" href="https://medicinebank.org/scope.php">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      Scope
     </a>
-
     <hr>
 
-    <a href="https://medicinebank.org/about.php" data-i18n="chrome.aboutUs">About Us</a>
-    <a href="relations.html#inquiry-desk" data-i18n="chrome.contact">Contact</a>
-  </aside>
+    <a href="https://medicinebank.org/about.php">About Us</a>
+    <a href="relations.html#inquiry-desk">Contact</a>
+    <a href="https://medicinebank.org/settings.php">Settings</a>
+  </nav>
 
-  <!-- Secondary 4-Sector Institutional Navigation -->
-  <nav id="secondary-nav" class="secondary-nav" aria-label="MedicineBank Sectors">
-    <a href="logistics.html" class="sector-tab log is-active" aria-current="page" data-i18n="nav.logistics">Logistics</a>
-    <a href="https://research.medicinebank.org" class="sector-tab res" target="_blank" rel="noopener noreferrer" data-i18n="nav.research">Research</a>
-    <a href="relations.html" class="sector-tab rel" data-i18n="nav.relations">Relations</a>
-    <a href="index.html#newsletter" class="sector-tab med" data-i18n="nav.media">Media</a>
+  <!-- SECONDARY NAV -->
+  <nav class="secondary-nav" id="secondary-nav" aria-label="Sectors">
+    <ul>
+      <li><a class="sector-tab log is-active" href="logistics.html" aria-current="page">Logistics</a></li>
+      <li><a class="sector-tab res" href="https://research.medicinebank.org" target="_blank" rel="noopener noreferrer">Research</a></li>
+      <li><a class="sector-tab rel" href="relations.html">Relations</a></li>
+      <li><a class="sector-tab med" href="index.html#newsletter">Media</a></li>
+    </ul>
   </nav>
 
   <!-- Main Content -->
@@ -152,36 +112,36 @@
     <!-- Section 1: Logistics Institutional Hero & KPI Strip -->
     <section class="sector-hero sector-hero--logistics" aria-labelledby="logisticsHeroTitle">
       <div class="inner sector-hero__inner">
-        <span class="tag-badge tag-badge--log" data-i18n="log.hero.badge">Logistics Sector · Technical Infrastructure</span>
-        <h1 id="logisticsHeroTitle" class="sector-title" data-i18n="log.hero.title">Academic Infrastructure &amp; Student Tools</h1>
-        <p class="sector-dek" data-i18n="log.hero.dek">
+        <span class="tag-badge tag-badge--log">Logistics Sector · Technical Infrastructure</span>
+        <h1 id="logisticsHeroTitle" class="sector-title">Academic Infrastructure &amp; Student Tools</h1>
+        <p class="sector-dek">
           The Logistics Sector serves as the engineering and technical backbone of the MedicineBank Initiative at Mansoura National University — operating resilient academic repositories, offline-first spaced-repetition workstations, scientific publishing infrastructure, and campus governance portals for Medicine, Pharmacy, and Dentistry cohorts.
         </p>
         <div class="sector-hero__actions">
-          <a href="#flagship" class="mb-btn mb-btn--primary-log" data-i18n="log.hero.ctaFlagship">Explore Flagship Platforms</a>
-          <a href="#directory" class="mb-btn mb-btn--secondary" data-i18n="log.hero.ctaDirectory">Browse Full Directory</a>
+          <a href="#flagship" class="mb-btn mb-btn--primary-log">Explore Flagship Platforms</a>
+          <a href="#directory" class="mb-btn mb-btn--secondary">Browse Full Directory</a>
         </div>
 
         <div class="kpi-strip" aria-label="Logistics Sector Impact Metrics">
           <div class="kpi-card">
-            <div class="kpi-value" data-i18n="log.kpi.1.value">2,000+</div>
-            <div class="kpi-label" data-i18n="log.kpi.1.label">Active Platform Students</div>
-            <div class="kpi-sub" data-i18n="log.kpi.1.sub">Daily academic &amp; repository users on MedicineBank.org</div>
+            <div class="kpi-value">2,000+</div>
+            <div class="kpi-label">Active Platform Students</div>
+            <div class="kpi-sub">Daily academic &amp; repository users on MedicineBank.org</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value" data-i18n="log.kpi.2.value">3,179</div>
-            <div class="kpi-label" data-i18n="log.kpi.2.label">Represented Cohort Members</div>
-            <div class="kpi-sub" data-i18n="log.kpi.2.sub">Serving MNU medical cohorts 2 through 5</div>
+            <div class="kpi-value">3,179</div>
+            <div class="kpi-label">Represented Cohort Members</div>
+            <div class="kpi-sub">Serving MNU medical cohorts 2 through 5</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value" data-i18n="log.kpi.3.value">5</div>
-            <div class="kpi-label" data-i18n="log.kpi.3.label">Production Student Platforms</div>
-            <div class="kpi-sub" data-i18n="log.kpi.3.sub">Publicly accessible digital academic utilities</div>
+            <div class="kpi-value">5</div>
+            <div class="kpi-label">Production Student Platforms</div>
+            <div class="kpi-sub">Publicly accessible digital academic utilities</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value" data-i18n="log.kpi.4.value">3 Colleges</div>
-            <div class="kpi-label" data-i18n="log.kpi.4.label">Open Access Mandate</div>
-            <div class="kpi-sub" data-i18n="log.kpi.4.sub">Uniting Medicine, Pharmacy &amp; Dentistry at MansNU</div>
+            <div class="kpi-value">3 Colleges</div>
+            <div class="kpi-label">Open Access Mandate</div>
+            <div class="kpi-sub">Uniting Medicine, Pharmacy &amp; Dentistry at MansNU</div>
           </div>
         </div>
       </div>
@@ -191,9 +151,9 @@
     <section id="flagship" class="sector-section" aria-labelledby="flagshipHeading">
       <div class="inner">
         <div class="section-heading-row">
-          <span class="section-eyebrow" data-i18n="log.flagship.eyebrow">Core Production Systems</span>
-          <h2 id="flagshipHeading" class="section-heading" data-i18n="log.flagship.heading">Flagship Academic Platforms</h2>
-          <p class="section-sub" data-i18n="log.flagship.sub">
+          <span class="section-eyebrow">Core Production Systems</span>
+          <h2 id="flagshipHeading" class="section-heading">Flagship Academic Platforms</h2>
+          <p class="section-sub">
             Primary student workstations engineered to bridge curriculum distribution gaps and power evidence-based clinical recall across Mansoura National University.
           </p>
         </div>
@@ -206,9 +166,9 @@
     <section id="directory" class="sector-section sector-section--alt" aria-labelledby="directoryHeading">
       <div class="inner">
         <div class="section-heading-row">
-          <span class="section-eyebrow" data-i18n="log.directory.eyebrow">Verified Public Infrastructure</span>
-          <h2 id="directoryHeading" class="section-heading" data-i18n="log.directory.heading">Student Platforms &amp; Tools Directory</h2>
-          <p class="section-sub" data-i18n="log.directory.sub">
+          <span class="section-eyebrow">Verified Public Infrastructure</span>
+          <h2 id="directoryHeading" class="section-heading">Student Platforms &amp; Tools Directory</h2>
+          <p class="section-sub">
             Filter by functional domain or search by keyword across all live student-facing platforms operated and incubated by the Logistics Sector.
           </p>
         </div>
@@ -216,12 +176,12 @@
         <div class="directory-toolbar">
           <div id="categoryFilters" class="filter-strip" role="group" aria-label="Filter platforms by category"></div>
           <div class="directory-search-wrap">
-            <label for="toolFilterInput" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" data-i18n="log.directory.searchAria">Filter Logistics platforms by keyword</label>
+            <label for="toolFilterInput" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Filter Logistics platforms by keyword</label>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="toolFilterInput" class="form-control" data-i18n-placeholder="log.directory.searchPlaceholder" data-i18n-aria="log.directory.searchAria" placeholder="Search tools by name, code (DATA, ANKI, PUB…), or capability…" autocomplete="off">
+            <input type="search" id="toolFilterInput" class="form-control" placeholder="Search tools by name, code (DATA, ANKI, PUB…), or capability…" autocomplete="off">
           </div>
           <div id="directoryCount" class="directory-count" aria-live="polite"></div>
         </div>
@@ -229,11 +189,11 @@
         <div id="toolsGrid" class="tools-grid"></div>
 
         <div id="toolsEmptyState" class="empty-state" hidden style="display:none;">
-          <h3 data-i18n="log.directory.emptyTitle">No matching student platforms found</h3>
-          <p data-i18n="log.directory.emptyDesc">
+          <h3>No matching student platforms found</h3>
+          <p>
             No tools matched your active category or keyword filter. Reset the filters to view all 5 verified MedicineBank platforms.
           </p>
-          <button type="button" id="clearFiltersBtn" class="mb-btn mb-btn--secondary" data-i18n="log.directory.clearFilters">Clear Filters</button>
+          <button type="button" id="clearFiltersBtn" class="mb-btn mb-btn--secondary">Clear Filters</button>
         </div>
       </div>
     </section>
@@ -243,14 +203,14 @@
       <div class="inner">
         <div class="governance-band">
           <div class="governance-band__copy">
-            <span class="section-eyebrow" data-i18n="log.gov.eyebrow">Infrastructure Maintenance &amp; Open Access Governance</span>
-            <h2 id="governanceHeading" class="section-heading" data-i18n="log.gov.heading">Maintained for Continuous Academic Reliability</h2>
-            <p class="section-sub" data-i18n="log.gov.desc">
+            <span class="section-eyebrow">Infrastructure Maintenance &amp; Open Access Governance</span>
+            <h2 id="governanceHeading" class="section-heading">Maintained for Continuous Academic Reliability</h2>
+            <p class="section-sub">
               Every platform in the MedicineBank Logistics ecosystem is maintained with zero paywalls for enrolled students. Internal indexing utilities and administrative tooling are isolated from public directories to ensure clarity, security, and institutional resilience.
             </p>
           </div>
           <div class="governance-band__actions">
-            <button type="button" id="openSuggestModalBtn" class="mb-btn mb-btn--primary-log" data-i18n="log.gov.cta">
+            <button type="button" id="openSuggestModalBtn" class="mb-btn mb-btn--primary-log">
               Propose a Tool or Report an Issue
             </button>
           </div>
@@ -269,22 +229,22 @@
       <div class="modal-body">
         <div id="toolModalBadges" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;"></div>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);" data-i18n="log.modal.overview">Platform Overview</h3>
+        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Platform Overview</h3>
         <p id="toolModalOverview" style="margin:0 0 16px;line-height:1.65;"></p>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);" data-i18n="log.modal.capabilities">Key Technical Capabilities</h3>
+        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Key Technical Capabilities</h3>
         <ul id="toolModalCapsList" class="modal-list"></ul>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);" data-i18n="log.modal.gettingStarted">Getting Started &amp; Offline Workflow</h3>
+        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Getting Started &amp; Offline Workflow</h3>
         <ul id="toolModalStepsList" class="modal-list"></ul>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);" data-i18n="log.modal.audience">Intended Cohort &amp; Audience</h3>
+        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Intended Cohort &amp; Audience</h3>
         <p id="toolModalAudience" style="margin:0;line-height:1.6;"></p>
       </div>
       <div class="modal-footer">
         <a id="toolModalPrimaryCta" href="https://medicinebank.org" class="mb-btn mb-btn--primary-log" target="_blank" rel="noopener noreferrer">Launch Platform ↗</a>
         <a id="toolModalSecondaryCta" href="https://data.medicinebank.org/flash.html" class="mb-btn mb-btn--secondary" target="_blank" rel="noopener noreferrer" hidden style="display:none;">Launch FSRS-5 ↗</a>
-        <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="toolModal" data-i18n="log.modal.close">Close Window</button>
+        <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="toolModal">Close Window</button>
       </div>
     </div>
   </div>
@@ -293,114 +253,93 @@
   <div id="suggestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="suggestModalTitle" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="suggestModalTitle" class="modal-title" data-i18n="log.suggest.title">Propose a Student Tool or Report an Issue</h2>
+        <h2 id="suggestModalTitle" class="modal-title">Propose a Student Tool or Report an Issue</h2>
         <button type="button" class="modal-close" data-close-modal="suggestModal" aria-label="Close proposal form">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.93rem;line-height:1.55;" data-i18n="log.suggest.subtitle">
+        <p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.93rem;line-height:1.55;">
           Submit a technical report, broken link alert, or new student platform proposal directly to the MedicineBank Logistics Engineering Desk.
         </p>
         <form id="suggestToolForm" novalidate>
           <div class="form-group">
-            <label for="suggestType" class="form-label" data-i18n="log.suggest.typeLabel">Submission Type</label>
+            <label for="suggestType" class="form-label">Submission Type</label>
             <select id="suggestType" class="form-control">
-              <option value="proposal" data-i18n="log.suggest.typeProposal">Propose a New Student Tool / Feature</option>
-              <option value="issue" data-i18n="log.suggest.typeIssue">Report a Broken Link or Technical Issue</option>
-              <option value="dataset" data-i18n="log.suggest.typeDataset">Request Module Archive / Deck Update</option>
+              <option value="proposal">Propose a New Student Tool / Feature</option>
+              <option value="issue">Report a Broken Link or Technical Issue</option>
+              <option value="dataset">Request Module Archive / Deck Update</option>
             </select>
           </div>
 
           <div id="suggestToolNameGroup" class="form-group">
             <label for="suggestToolName" class="form-label">
-              <span data-i18n="log.suggest.toolNameLabel">Platform or Proposed Tool Name</span>
+              <span>Platform or Proposed Tool Name</span>
               <span class="form-required" aria-hidden="true">*</span>
             </label>
-            <input type="text" id="suggestToolName" class="form-control" required aria-describedby="suggestToolNameError" data-i18n-placeholder="log.suggest.toolNamePlaceholder" placeholder="e.g., MedicineBank Data Platform or Clinical Calc">
+            <input type="text" id="suggestToolName" class="form-control" required aria-describedby="suggestToolNameError" placeholder="e.g., MedicineBank Data Platform or Clinical Calc">
             <div id="suggestToolNameError" class="field-error" role="alert"></div>
           </div>
 
           <div id="suggestDetailsGroup" class="form-group">
             <label for="suggestDetails" class="form-label">
-              <span data-i18n="log.suggest.detailsLabel">Technical Details &amp; Cohort Impact</span>
+              <span>Technical Details &amp; Cohort Impact</span>
               <span class="form-required" aria-hidden="true">*</span>
             </label>
-            <textarea id="suggestDetails" class="form-control" rows="4" required aria-describedby="suggestDetailsError" data-i18n-placeholder="log.suggest.detailsPlaceholder" placeholder="Describe the issue, affected module/URL, or how the proposed tool benefits Medicine, Pharmacy, or Dentistry cohorts…"></textarea>
+            <textarea id="suggestDetails" class="form-control" rows="4" required aria-describedby="suggestDetailsError" placeholder="Describe the issue, affected module/URL, or how the proposed tool benefits Medicine, Pharmacy, or Dentistry cohorts…"></textarea>
             <div id="suggestDetailsError" class="field-error" role="alert"></div>
           </div>
 
           <div class="form-group">
-            <label for="suggestContact" class="form-label" data-i18n="log.suggest.contactLabel">Your Name or MNU Email (Optional)</label>
-            <input type="text" id="suggestContact" class="form-control" data-i18n-placeholder="log.suggest.contactPlaceholder" placeholder="name@std.mansnu.edu.eg">
+            <label for="suggestContact" class="form-label">Your Name or MNU Email (Optional)</label>
+            <input type="text" id="suggestContact" class="form-control" placeholder="name@std.mansnu.edu.eg">
           </div>
 
           <div class="modal-footer" style="padding-inline:0;padding-bottom:0;margin-top:16px;">
-            <button type="submit" id="submitSuggestBtn" class="mb-btn mb-btn--primary-log" data-i18n="log.suggest.submitMailto">Send via Email Desk</button>
-            <button type="button" id="copySuggestSummaryBtn" class="mb-btn mb-btn--secondary" data-i18n="log.suggest.copySummary">Copy Report Summary</button>
-            <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="suggestModal" data-i18n="log.modal.close">Close Window</button>
+            <button type="submit" id="submitSuggestBtn" class="mb-btn mb-btn--primary-log">Send via Email Desk</button>
+            <button type="button" id="copySuggestSummaryBtn" class="mb-btn mb-btn--secondary">Copy Report Summary</button>
+            <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="suggestModal">Close Window</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Solid Obsidian Institutional Footer matching about.php -->
+  <!-- FOOTER -->
   <footer id="contact">
     <div class="footer-inner">
-      <div class="footer-col">
-        <a href="index.html" class="footer-logo" aria-label="MedicineBank Home">
-          <img src="IMG_8013.png" alt="MedicineBank — MansNU MBI">
-        </a>
-        <p class="footer-desc" data-i18n="footer.desc">
-          A student-led academic, research, and media initiative uniting Medicine, Pharmacy, and Dentistry cohorts at Mansoura National University.
-        </p>
-        <p class="footer-accred" data-i18n="footer.accred">
-          Accredited by Mansoura National University · March 2026
-        </p>
+      <div>
+        <div class="footer-logo">
+          <img src="IMG_8013.png" alt="MedicineBank" />
+        </div>
+        <p class="footer-desc">A student-driven foundation fostering academic excellence, research innovation, and global connectivity — serving medical students across Egypt and the Arab region.</p>
+        <p class="footer-accred">Accredited by Mansoura National University · March 2026</p>
       </div>
-
-      <div class="footer-col">
-        <div class="footer-col-title" data-i18n="footer.followUs">Follow Us</div>
+      <div>
+        <p class="footer-col-title">Follow Us</p>
         <div class="social-icons">
-          <a href="https://www.instagram.com/medicinebank.in?igsh=MXUzdmx6YXM3cW1xeQ==" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
+          <a href="https://www.instagram.com/medicinebank.in?igsh=MXUzdmx6YXM3cW1xeQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308C2.495 19.483 2.225 18.216 2.163 16.85 2.105 15.584 2.093 15.204 2.093 12s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608C4.446 2.495 5.713 2.225 7.079 2.163 8.345 2.105 8.725 2.093 12 2.093zm0-2.163C8.741 0 8.332.013 7.052.072 5.197.157 3.355.673 1.998 2.03.641 3.387.125 5.229.04 7.084-.019 8.364 0 8.773 0 12c0 3.227.013 3.636.072 4.916.085 1.855.601 3.697 1.958 5.054 1.357 1.357 3.199 1.873 5.054 1.958C8.364 23.987 8.773 24 12 24c3.227 0 3.636-.013 4.916-.072 1.855-.085 3.697-.601 5.054-1.958 1.357-1.357 1.873-3.199 1.958-5.054.059-1.28.072-1.689.072-4.916 0-3.227-.013-3.636-.072-4.916-.085-1.855-.601-3.697-1.958-5.054C20.613.673 18.771.157 16.916.072 15.636.013 15.227 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/company/medicinebank/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
+          <a href="https://www.linkedin.com/company/medicinebank/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
-          <a href="https://discord.gg/jsY3mGPKC4" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
-            </svg>
+          <a href="https://discord.gg/jsY3mGPKC4" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           </a>
-          <a href="https://youtube.com/@medicinebank.initiative?si=7f8DzbPTSvQMQuYL" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-            </svg>
+          <a href="https://youtube.com/@medicinebank.initiative?si=7f8DzbPTSvQMQuYL" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </div>
     </div>
-
     <hr class="footer-divider">
-
     <div class="footer-bottom">
-      <span data-i18n="footer.copyright">&copy; 2026 MedicineBank Initiative</span>
-      <span data-i18n="footer.location">Dakahlia, Egypt</span>
-      <a href="relations.html#inquiry-desk" data-i18n="footer.contactUs">Contact Us</a>
+      <span>© 2026 MedicineBank Initiative</span>
+      <span>Dakahlia, Egypt</span>
+      <a href="relations.html#inquiry-desk">Contact Us</a>
     </div>
   </footer>
 
-  <!-- Scripts in Exact Required Order -->
-  <script src="js/i18n.js"></script>
+  <!-- Scripts -->
   <script src="js/mb-chrome.js"></script>
   <script src="js/logistics-data.js"></script>
   <script src="js/logistics.js"></script>

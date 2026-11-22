@@ -4,7 +4,7 @@
  *
  * Renders Flagship Platforms, Interactive Filterable Tools Directory,
  * Quick Guide Modal (#toolModal), Tool Proposal / Issue Report Modal (#suggestModal),
- * and integrates with MBI18n + MBChrome Search Overlay.
+ * and integrates with MBChrome Search Overlay.
  */
 (function () {
   'use strict';
@@ -21,28 +21,6 @@
     activeModalToolId: null
   };
 
-  function getLang() {
-    if (window.MBI18n && typeof window.MBI18n.getLang === 'function') {
-      return window.MBI18n.getLang() || 'en';
-    }
-    return document.documentElement.lang === 'ar' ? 'ar' : 'en';
-  }
-
-  function t(key, fallback) {
-    var lang = getLang();
-    if (window.MBI18n && typeof window.MBI18n.t === 'function') {
-      var val = window.MBI18n.t(key);
-      if (val && val !== key) return val;
-    }
-    if (DATA.translations && DATA.translations[lang] && DATA.translations[lang][key]) {
-      return DATA.translations[lang][key];
-    }
-    if (DATA.translations && DATA.translations.en && DATA.translations.en[key]) {
-      return DATA.translations.en[key];
-    }
-    return fallback || key;
-  }
-
   function escapeHtml(str) {
     if (window.MBChrome && typeof window.MBChrome.escapeHtml === 'function') {
       return window.MBChrome.escapeHtml(String(str == null ? '' : str));
@@ -55,10 +33,10 @@
       .replace(/'/g, '&#39;');
   }
 
-  function getCategoryLabel(catId, lang) {
+  function getCategoryLabel(catId) {
     for (var i = 0; i < DATA.categories.length; i++) {
       if (DATA.categories[i].id === catId) {
-        return DATA.categories[i].label[lang] || DATA.categories[i].label.en;
+        return DATA.categories[i].label;
       }
     }
     return catId;
@@ -127,32 +105,30 @@
     var container = document.getElementById('flagshipGrid');
     if (!container) return;
 
-    var lang = getLang();
     var flagships = DATA.platforms.filter(function (p) {
       return p.flagship;
     });
 
     var html = flagships
       .map(function (item) {
-        var copy = item[lang] || item.en;
         var cardClass = item.flagshipPrimary
           ? 'flagship-card flagship-card--primary'
           : 'flagship-card';
         var statusClass = getStatusClass(item.status);
 
-        var capsHtml = (copy.capabilities || [])
+        var capsHtml = (item.capabilities || [])
           .map(function (cap) {
             return '<span class="cap-chip">' + escapeHtml(cap) + '</span>';
           })
           .join('');
 
         var secondaryBtnHtml = '';
-        if (item.secondaryUrl && copy.secondaryCta) {
+        if (item.secondaryUrl && item.secondaryCta) {
           secondaryBtnHtml =
             '<a href="' +
             escapeHtml(item.secondaryUrl) +
             '" class="mb-btn mb-btn--secondary" target="_blank" rel="noopener noreferrer">' +
-            escapeHtml(copy.secondaryCta) +
+            escapeHtml(item.secondaryCta) +
             ' <span aria-hidden="true">↗</span></a>';
         }
 
@@ -164,19 +140,19 @@
           '">' +
           '<div class="flagship-card__top">' +
           '<span class="flagship-card__eyebrow">' +
-          escapeHtml(copy.eyebrow) +
+          escapeHtml(item.eyebrow) +
           '</span>' +
           '<span class="status-pill ' +
           statusClass +
           '">' +
-          escapeHtml(copy.statusLabel) +
+          escapeHtml(item.statusLabel) +
           '</span>' +
           '</div>' +
           '<h3 class="flagship-card__title">' +
-          escapeHtml(copy.title) +
+          escapeHtml(item.title) +
           '</h3>' +
           '<p class="flagship-card__desc">' +
-          escapeHtml(copy.shortDesc) +
+          escapeHtml(item.shortDesc) +
           '</p>' +
           '<div class="flagship-card__caps" aria-label="Capabilities">' +
           capsHtml +
@@ -186,20 +162,20 @@
           escapeHtml(item.code) +
           '</span>' +
           '<span>' +
-          escapeHtml(copy.meta) +
+          escapeHtml(item.meta) +
           '</span>' +
           '</div>' +
           '<div class="flagship-card__actions">' +
           '<a href="' +
           escapeHtml(item.url) +
           '" class="mb-btn mb-btn--primary-log" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(copy.primaryCta) +
+          escapeHtml(item.primaryCta) +
           ' <span aria-hidden="true">↗</span></a>' +
           secondaryBtnHtml +
           '<button type="button" class="mb-btn mb-btn--ghost" data-quick-guide="' +
           escapeHtml(item.id) +
           '">' +
-          escapeHtml(copy.quickGuideCta) +
+          escapeHtml(item.quickGuideCta) +
           '</button>' +
           '</div>' +
           '</article>'
@@ -214,12 +190,10 @@
     var container = document.getElementById('categoryFilters');
     if (!container) return;
 
-    var lang = getLang();
     var html = DATA.categories
       .map(function (cat) {
         var isActive = state.activeCategory === cat.id;
         var activeClass = isActive ? ' active is-active' : '';
-        var label = cat.label[lang] || cat.label.en;
         return (
           '<button type="button" class="filter-pill filter-pill--log' +
           activeClass +
@@ -228,7 +202,7 @@
           '" aria-pressed="' +
           (isActive ? 'true' : 'false') +
           '">' +
-          escapeHtml(label) +
+          escapeHtml(cat.label) +
           '</button>'
         );
       })
@@ -246,24 +220,17 @@
     var q = query.trim().toLowerCase();
     if (!q) return true;
 
-    var en = item.en || {};
-    var ar = item.ar || {};
     var haystack = [
       item.id,
       item.code,
       item.category,
       item.url,
       item.secondaryUrl || '',
-      en.title,
-      en.eyebrow,
-      en.shortDesc,
-      en.overview,
-      (en.capabilities || []).join(' '),
-      ar.title,
-      ar.eyebrow,
-      ar.shortDesc,
-      ar.overview,
-      (ar.capabilities || []).join(' ')
+      item.title,
+      item.eyebrow,
+      item.shortDesc,
+      item.overview,
+      (item.capabilities || []).join(' ')
     ]
       .join(' ')
       .toLowerCase();
@@ -271,10 +238,7 @@
     return haystack.indexOf(q) !== -1;
   }
 
-  function formatCountText(shown, total, lang) {
-    if (lang === 'ar') {
-      return 'عرض ' + shown + ' من أصل ' + total + ' منصات طلابية';
-    }
+  function formatCountText(shown, total) {
     return 'Showing ' + shown + ' of ' + total + ' student platforms';
   }
 
@@ -284,14 +248,13 @@
     var countEl = document.getElementById('directoryCount');
     if (!grid) return;
 
-    var lang = getLang();
     var total = DATA.platforms.length;
     var filtered = DATA.platforms.filter(function (item) {
       return matchesPlatform(item, state.searchQuery, state.activeCategory);
     });
 
     if (countEl) {
-      countEl.textContent = formatCountText(filtered.length, total, lang);
+      countEl.textContent = formatCountText(filtered.length, total);
     }
 
     if (filtered.length === 0) {
@@ -312,11 +275,10 @@
 
     var html = filtered
       .map(function (item) {
-        var copy = item[lang] || item.en;
         var statusClass = getStatusClass(item.status);
-        var categoryLabel = getCategoryLabel(item.category, lang);
+        var categoryLabel = getCategoryLabel(item.category);
 
-        var tagsHtml = (copy.capabilities || [])
+        var tagsHtml = (item.capabilities || [])
           .slice(0, 3)
           .map(function (cap) {
             return '<span class="cap-chip">' + escapeHtml(cap) + '</span>';
@@ -336,14 +298,14 @@
           '<span class="status-pill ' +
           statusClass +
           '">' +
-          escapeHtml(copy.statusLabel) +
+          escapeHtml(item.statusLabel) +
           '</span>' +
           '</div>' +
           '<h3 class="tool-card__title">' +
-          escapeHtml(copy.title) +
+          escapeHtml(item.title) +
           '</h3>' +
           '<p class="tool-card__desc">' +
-          escapeHtml(copy.shortDesc) +
+          escapeHtml(item.shortDesc) +
           '</p>' +
           '<div class="tool-card__tags">' +
           tagsHtml +
@@ -352,19 +314,19 @@
           '<span>' +
           escapeHtml(categoryLabel) +
           '</span> · <span>' +
-          escapeHtml(copy.meta) +
+          escapeHtml(item.meta) +
           '</span>' +
           '</div>' +
           '<div class="tool-card__footer">' +
           '<a href="' +
           escapeHtml(item.url) +
           '" class="mb-btn mb-btn--primary-log mb-btn--sm" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(copy.primaryCta) +
+          escapeHtml(item.primaryCta) +
           ' <span aria-hidden="true">↗</span></a>' +
           '<button type="button" class="mb-btn mb-btn--secondary mb-btn--sm" data-quick-guide="' +
           escapeHtml(item.id) +
           '">' +
-          escapeHtml(copy.quickGuideCta) +
+          escapeHtml(item.quickGuideCta) +
           '</button>' +
           '</div>' +
           '</article>'
@@ -386,8 +348,6 @@
     if (!tool) return;
 
     state.activeModalToolId = tool.id;
-    var lang = getLang();
-    var copy = tool[lang] || tool.en;
 
     var titleEl = document.getElementById('toolModalTitle');
     var badgeRowEl = document.getElementById('toolModalBadges');
@@ -398,7 +358,7 @@
     var primaryCtaEl = document.getElementById('toolModalPrimaryCta');
     var secondaryCtaEl = document.getElementById('toolModalSecondaryCta');
 
-    if (titleEl) titleEl.textContent = copy.title;
+    if (titleEl) titleEl.textContent = tool.title;
 
     if (badgeRowEl) {
       var statusClass = getStatusClass(tool.status);
@@ -409,17 +369,17 @@
         '<span class="status-pill ' +
         statusClass +
         '">' +
-        escapeHtml(copy.statusLabel) +
+        escapeHtml(tool.statusLabel) +
         '</span> ' +
         '<span class="flagship-card__eyebrow">' +
-        escapeHtml(copy.meta) +
+        escapeHtml(tool.meta) +
         '</span>';
     }
 
-    if (overviewEl) overviewEl.textContent = copy.overview;
+    if (overviewEl) overviewEl.textContent = tool.overview;
 
     if (capsListEl) {
-      capsListEl.innerHTML = (copy.capabilities || [])
+      capsListEl.innerHTML = (tool.capabilities || [])
         .map(function (c) {
           return '<li>' + escapeHtml(c) + '</li>';
         })
@@ -427,25 +387,25 @@
     }
 
     if (stepsListEl) {
-      stepsListEl.innerHTML = (copy.gettingStarted || [])
+      stepsListEl.innerHTML = (tool.gettingStarted || [])
         .map(function (s) {
           return '<li>' + escapeHtml(s) + '</li>';
         })
         .join('');
     }
 
-    if (audienceEl) audienceEl.textContent = copy.audience;
+    if (audienceEl) audienceEl.textContent = tool.audience;
 
     if (primaryCtaEl) {
       primaryCtaEl.href = tool.url;
-      primaryCtaEl.innerHTML = escapeHtml(copy.primaryCta) + ' <span aria-hidden="true">↗</span>';
+      primaryCtaEl.innerHTML = escapeHtml(tool.primaryCta) + ' <span aria-hidden="true">↗</span>';
     }
 
     if (secondaryCtaEl) {
-      if (tool.secondaryUrl && copy.secondaryCta) {
+      if (tool.secondaryUrl && tool.secondaryCta) {
         secondaryCtaEl.href = tool.secondaryUrl;
         secondaryCtaEl.innerHTML =
-          escapeHtml(copy.secondaryCta) + ' <span aria-hidden="true">↗</span>';
+          escapeHtml(tool.secondaryCta) + ' <span aria-hidden="true">↗</span>';
         secondaryCtaEl.removeAttribute('hidden');
         secondaryCtaEl.style.display = '';
       } else {
@@ -498,7 +458,7 @@
     if (!nameEl || !nameEl.value.trim()) {
       valid = false;
       if (nameGroup) nameGroup.classList.add('has-error');
-      if (nameErr) nameErr.textContent = t('log.suggest.errorToolName');
+      if (nameErr) nameErr.textContent = DATA.messages.errorToolName;
     } else {
       if (nameGroup) nameGroup.classList.remove('has-error');
       if (nameErr) nameErr.textContent = '';
@@ -507,7 +467,7 @@
     if (!detailsEl || detailsEl.value.trim().length < 15) {
       valid = false;
       if (detailsGroup) detailsGroup.classList.add('has-error');
-      if (detailsErr) detailsErr.textContent = t('log.suggest.errorDetails');
+      if (detailsErr) detailsErr.textContent = DATA.messages.errorDetails;
     } else {
       if (detailsGroup) detailsGroup.classList.remove('has-error');
       if (detailsErr) detailsErr.textContent = '';
@@ -552,26 +512,24 @@
     }
 
     window.MBChrome.registerSearchProvider(function (query) {
-      var lang = getLang();
       var q = (query || '').trim();
       var matches = DATA.platforms.filter(function (item) {
         return matchesPlatform(item, q, 'all');
       });
 
       return matches.map(function (item) {
-        var copy = item[lang] || item.en;
-        var catLabel = getCategoryLabel(item.category, lang);
+        var catLabel = getCategoryLabel(item.category);
         return {
           id: item.id,
           code: item.code,
-          title: copy.title,
-          desc: copy.shortDesc,
-          description: copy.shortDesc,
-          snippet: copy.shortDesc,
+          title: item.title,
+          desc: item.shortDesc,
+          description: item.shortDesc,
+          snippet: item.shortDesc,
           category: catLabel,
           eyebrow: item.code + ' · ' + catLabel,
           badge: item.code,
-          meta: copy.meta,
+          meta: item.meta,
           url: item.url,
           href: item.url,
           external: true
@@ -685,7 +643,7 @@
           '&body=' +
           body;
 
-        notifyToast(t('log.suggest.sentToast'));
+        notifyToast(DATA.messages.sentToast);
         window.location.href = mailtoUrl;
       });
     }
@@ -696,39 +654,13 @@
         if (!validateSuggestForm()) return;
         var summary = buildSuggestReportSummary();
         copyTextToClipboard(summary, function () {
-          notifyToast(t('log.suggest.copiedToast'));
+          notifyToast(DATA.messages.copiedToast);
         });
       });
     }
-
-    window.addEventListener('mb-lang-changed', function () {
-      renderFlagshipSection();
-      renderCategoryFilters();
-      renderDirectory();
-      if (state.activeModalToolId) {
-        var toolModal = document.getElementById('toolModal');
-        if (
-          toolModal &&
-          (toolModal.classList.contains('is-open') || toolModal.classList.contains('open'))
-        ) {
-          populateAndOpenToolModal(state.activeModalToolId);
-        }
-      }
-    });
   }
 
   function init() {
-    if (
-      window.MBI18n &&
-      typeof window.MBI18n.registerTranslations === 'function' &&
-      DATA.translations
-    ) {
-      window.MBI18n.registerTranslations(DATA.translations);
-      if (typeof window.MBI18n.applyTranslations === 'function') {
-        window.MBI18n.applyTranslations();
-      }
-    }
-
     renderFlagshipSection();
     renderCategoryFilters();
     renderDirectory();

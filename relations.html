@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="rel.pageTitle">MedicineBank — Partnerships &amp; Institutional Relations | MansNU MBI</title>
+  <title>MedicineBank — Partnerships &amp; Institutional Relations | MansNU MBI</title>
   <meta name="description" content="Official External Relations &amp; Institutional Partnerships Portal for MedicineBank Initiative (MansNU MBI), accredited by Mansoura National University.">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" type="image/png" href="IMG_8013.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Merriweather:wght@300;400;700;900&amp;family=Cairo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&amp;family=Merriweather:wght@300;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mb-shared.css">
   <link rel="stylesheet" href="css/sectors.css">
 </head>
@@ -16,137 +17,96 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('mb_theme');
-        var themeClass = savedTheme === 'theme-dark' ? 'theme-dark' : 'theme-light';
+        var saved = localStorage.getItem('mb_theme');
         document.body.classList.remove('theme-light', 'theme-dark');
-        document.body.classList.add(themeClass);
-
-        var savedLang = localStorage.getItem('mb_lang');
-        if (savedLang === 'ar') {
-          document.documentElement.setAttribute('lang', 'ar');
-          document.documentElement.setAttribute('dir', 'rtl');
-        } else {
-          document.documentElement.setAttribute('lang', 'en');
-          document.documentElement.setAttribute('dir', 'ltr');
-        }
+        document.body.classList.add(saved === 'theme-dark' ? 'theme-dark' : 'theme-light');
       } catch (e) {}
     })();
   </script>
 
-  <a class="skip-link" href="#mainContent" data-i18n="chrome.skipToContent">Skip to main content</a>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-  <!-- Top Obsidian Site Header -->
+  <!-- HEADER -->
   <header class="site-header">
-    <a href="index.html" class="logo" aria-label="MedicineBank Home">
-      <img src="IMG_8013.png" alt="MedicineBank — MansNU MBI">
+    <a href="index.html" class="logo">
+      <img src="IMG_8013.png" alt="MedicineBank" />
     </a>
+
     <div class="header-right">
-      <button class="lang-header-btn" id="headerLangBtn" type="button" aria-label="Switch language">عربي</button>
-      <button class="search-btn" id="searchBtn" type="button" aria-label="Search" data-i18n-aria="chrome.searchPlaceholder">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+      <button class="search-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="burger-btn" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="burgerMenu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="burger-btn" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Header Search Overlay -->
-  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search MedicineBank">
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
     <div class="search-top">
       <div class="search-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="search" id="searchInput" data-i18n-placeholder="chrome.searchPlaceholder" placeholder="Search partnership tracks, protocol, affiliations..." aria-label="Search partnership tracks, protocol, affiliations" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search partnership tracks, protocol &amp; affiliations..." autocomplete="off">
       </div>
-      <button class="search-close-btn" id="searchCloseBtn" type="button" aria-label="Close search">&times;</button>
+      <button class="search-close-btn" id="searchCloseBtn" type="button" aria-label="Close search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div class="search-results" id="searchResults">
-      <p class="search-prompt" data-i18n="chrome.searchPrompt">Start typing to search partnership tracks, governance protocol, or international affiliations...</p>
+      <div class="newsletter-state">Start typing to search partnership tracks, collaboration protocol, or institutional affiliations.</div>
     </div>
   </div>
 
-  <!-- Slide-out Burger Menu -->
-  <nav class="burger-menu" id="burgerMenu" aria-label="Site navigation">
+  <!-- BURGER MENU PANEL -->
+  <nav class="burger-menu" id="burgerMenu" aria-label="Main menu">
     <div class="menu-account">
-      <div class="menu-account-signed-out" id="acctSignedOut">
-        <a href="https://medicinebank.org/login.php" class="menu-signin-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span data-i18n="chrome.signIn">Sign in to MedicineBank</span>
-        </a>
-      </div>
+      <a class="menu-account-signed-out" id="acctSignedOut" href="https://medicinebank.org/login.php">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Sign in
+      </a>
+    </div>
+
+    <div class="menu-section-label">Appearance</div>
+    <div class="theme-toggle-row">
+      <button class="theme-pill active" data-theme="theme-light" type="button">Light</button>
+      <button class="theme-pill" data-theme="theme-dark" type="button">Dark</button>
     </div>
     <hr>
-    <span class="menu-section-label" data-i18n="chrome.appearance">Appearance</span>
-    <div class="theme-toggle-row" role="group" aria-label="Appearance theme">
-      <button type="button" class="theme-pill active" data-theme="theme-light" data-i18n="chrome.light">Light</button>
-      <button type="button" class="theme-pill" data-theme="theme-dark" data-i18n="chrome.dark">Dark</button>
-    </div>
-    <span class="menu-section-label" data-i18n="chrome.language">Language</span>
-    <div class="lang-toggle-row" role="group" aria-label="Language selection">
-      <button type="button" class="lang-pill active" data-lang="en">English</button>
-      <button type="button" class="lang-pill" data-lang="ar">العربية</button>
-    </div>
+
+    <a href="index.html#newsletter">Newsletter</a>
+    <a href="https://medicinebank.org/profile.php">My Profile</a>
+    <a href="https://medicinebank.org/saved.php">Saved Articles</a>
     <hr>
-    <a href="index.html" data-i18n="chrome.home">Home</a>
-    <a href="logistics.html" data-i18n="nav.logistics">Logistics</a>
-    <a href="relations.html" class="active" aria-current="page" data-i18n="nav.relations">Relations</a>
-    <a href="index.html#newsletter" data-i18n="chrome.newsletter">Newsletter</a>
-    <hr>
-    <span class="menu-section-label" data-i18n="chrome.quickLinks">Quick Links</span>
-    <a href="https://medicinebank.org/about.php#membership" class="menu-quicklink">
-      <span style="display:inline-flex;align-items:center;gap:8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-          <circle cx="9" cy="7" r="4"></circle>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-        </svg>
-        <span data-i18n="chrome.membership">Membership</span>
-      </span>
+
+    <div class="menu-section-label">Quick Links</div>
+    <a class="menu-quicklink" href="https://medicinebank.org/membership.php">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Membership
     </a>
-    <a href="https://medicinebank.org/about.php#calendar" class="menu-quicklink">
-      <span style="display:inline-flex;align-items:center;gap:8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-        <span data-i18n="chrome.calendar">Calendar</span>
-      </span>
+    <a class="menu-quicklink" href="https://medicinebank.org/calendar.php">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Calendar
     </a>
-    <a href="https://medicinebank.org/about.php#scope" class="menu-quicklink">
-      <span style="display:inline-flex;align-items:center;gap:8px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <circle cx="12" cy="12" r="6"></circle>
-          <circle cx="12" cy="12" r="2"></circle>
-        </svg>
-        <span data-i18n="chrome.scope">Scope</span>
-      </span>
+    <a class="menu-quicklink" href="https://medicinebank.org/scope.php">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      Scope
     </a>
     <hr>
-    <a href="https://medicinebank.org/about.php" data-i18n="chrome.aboutUs">About Us</a>
-    <a href="#contact" data-i18n="chrome.contact">Contact</a>
+
+    <a href="https://medicinebank.org/about.php">About Us</a>
+    <a href="relations.html#inquiry-desk">Contact</a>
+    <a href="https://medicinebank.org/settings.php">Settings</a>
   </nav>
 
-  <!-- Secondary 4-Sector Navigation -->
-  <nav class="secondary-nav" id="secondary-nav" aria-label="Sectors navigation">
-    <a href="logistics.html" class="sector-tab log" data-i18n="nav.logistics">Logistics</a>
-    <a href="https://research.medicinebank.org" class="sector-tab res" target="_blank" rel="noopener noreferrer" data-i18n="nav.research">Research</a>
-    <a href="relations.html" class="sector-tab rel is-active" aria-current="page" data-i18n="nav.relations">Relations</a>
-    <a href="index.html#newsletter" class="sector-tab med" data-i18n="nav.media">Media</a>
+  <!-- SECONDARY NAV -->
+  <nav class="secondary-nav" id="secondary-nav" aria-label="Sectors">
+    <ul>
+      <li><a class="sector-tab log" href="logistics.html">Logistics</a></li>
+      <li><a class="sector-tab res" href="https://research.medicinebank.org" target="_blank" rel="noopener noreferrer">Research</a></li>
+      <li><a class="sector-tab rel is-active" href="relations.html" aria-current="page">Relations</a></li>
+      <li><a class="sector-tab med" href="index.html#newsletter">Media</a></li>
+    </ul>
   </nav>
 
   <!-- Main Content -->
@@ -154,36 +114,36 @@
     <!-- Section 1: Relations Sector Hero & KPI Strip -->
     <section class="sector-hero sector-hero--relations" aria-labelledby="relationsHeroTitle">
       <div class="inner sector-hero__inner">
-        <div class="tag-badge tag-badge--rel" data-i18n="rel.hero.badge">Relations Sector · External Engagement</div>
-        <h1 class="sector-title" id="relationsHeroTitle" data-i18n="rel.hero.title">Partnerships &amp; Institutional Relations</h1>
-        <p class="sector-dek" data-i18n="rel.hero.dek">
+        <div class="tag-badge tag-badge--rel">Relations Sector · External Engagement</div>
+        <h1 class="sector-title" id="relationsHeroTitle">Partnerships &amp; Institutional Relations</h1>
+        <p class="sector-dek">
           Connecting Mansoura National University’s MedicineBank Initiative with universities, academic medical centers, research consortia, student unions, and institutional sponsors across Egypt and internationally.
         </p>
         <div class="sector-hero__actions">
-          <a href="#inquiry-desk" class="mb-btn mb-btn--primary-rel" data-i18n="rel.hero.ctaPrimary">Initiate a Partnership</a>
-          <a href="#tracks" class="mb-btn mb-btn--secondary" data-i18n="rel.hero.ctaSecondary">Explore Tracks</a>
+          <a href="#inquiry-desk" class="mb-btn mb-btn--primary-rel">Initiate a Partnership</a>
+          <a href="#tracks" class="mb-btn mb-btn--secondary">Explore Tracks</a>
         </div>
 
         <div class="kpi-strip" role="region" aria-label="Institutional Reach &amp; Governance Indicators">
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="rel.kpi1.label">Institutional Accreditation</div>
-            <div class="kpi-value" data-i18n="rel.kpi1.value">MNU · Mar 2026</div>
-            <div class="kpi-sub" data-i18n="rel.kpi1.sub">Mansoura National University · Medicine, Pharmacy &amp; Dentistry</div>
+            <div class="kpi-label">Institutional Accreditation</div>
+            <div class="kpi-value">MNU · Mar 2026</div>
+            <div class="kpi-sub">Mansoura National University · Medicine, Pharmacy &amp; Dentistry</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="rel.kpi2.label">Academic Cohort Reach</div>
-            <div class="kpi-value" data-i18n="rel.kpi2.value">3,179+ Students</div>
-            <div class="kpi-sub" data-i18n="rel.kpi2.sub">Cohorts 2–5 &amp; 2,000+ Active Platform Learners</div>
+            <div class="kpi-label">Academic Cohort Reach</div>
+            <div class="kpi-value">3,179+ Students</div>
+            <div class="kpi-sub">Cohorts 2–5 &amp; 2,000+ Active Platform Learners</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="rel.kpi3.label">International &amp; Media Reach</div>
-            <div class="kpi-value" data-i18n="rel.kpi3.value">450+ / 147K</div>
-            <div class="kpi-sub" data-i18n="rel.kpi3.sub">Intl Research Symposium Attendees · MedBank Records Plays</div>
+            <div class="kpi-label">International &amp; Media Reach</div>
+            <div class="kpi-value">450+ / 147K</div>
+            <div class="kpi-sub">Intl Research Symposium Attendees · MedBank Records Plays</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label" data-i18n="rel.kpi4.label">Relations Desk SLA</div>
-            <div class="kpi-value" data-i18n="rel.kpi4.value">48–72 Hours</div>
-            <div class="kpi-sub" data-i18n="rel.kpi4.sub">Structured Executive Board Review &amp; Alignment Protocol</div>
+            <div class="kpi-label">Relations Desk SLA</div>
+            <div class="kpi-value">48–72 Hours</div>
+            <div class="kpi-sub">Structured Executive Board Review &amp; Alignment Protocol</div>
           </div>
         </div>
       </div>
@@ -194,9 +154,9 @@
       <div class="inner">
         <div class="section-heading-row">
           <div>
-            <span class="section-eyebrow" data-i18n="rel.tracks.eyebrow">Structured Collaboration Frameworks</span>
-            <h2 class="section-heading" id="tracksHeading" data-i18n="rel.tracks.heading">Official Partnership Tracks</h2>
-            <p class="section-sub" data-i18n="rel.tracks.sub">
+            <span class="section-eyebrow">Structured Collaboration Frameworks</span>
+            <h2 class="section-heading" id="tracksHeading">Official Partnership Tracks</h2>
+            <p class="section-sub">
               Select a partnership track below to pre-configure your institutional inquiry brief and connect directly with the corresponding MedicineBank directorate.
             </p>
           </div>
@@ -210,9 +170,9 @@
       <div class="inner">
         <div class="section-heading-row">
           <div>
-            <span class="section-eyebrow" data-i18n="rel.protocol.eyebrow">Governance &amp; Onboarding</span>
-            <h2 class="section-heading" id="protocolHeading" data-i18n="rel.protocol.heading">3-Step Institutional Collaboration Protocol</h2>
-            <p class="section-sub" data-i18n="rel.protocol.sub">
+            <span class="section-eyebrow">Governance &amp; Onboarding</span>
+            <h2 class="section-heading" id="protocolHeading">3-Step Institutional Collaboration Protocol</h2>
+            <p class="section-sub">
               Every external engagement follows a transparent academic and institutional ratification process from initial scope brief to formal MoU execution.
             </p>
           </div>
@@ -226,9 +186,9 @@
       <div class="inner">
         <div class="section-heading-row">
           <div>
-            <span class="section-eyebrow" data-i18n="rel.desk.eyebrow">Direct Institutional Channel</span>
-            <h2 class="section-heading" id="deskHeading" data-i18n="rel.desk.heading">Official Relations Desk &amp; Partnership Brief</h2>
-            <p class="section-sub" data-i18n="rel.desk.sub">
+            <span class="section-eyebrow">Direct Institutional Channel</span>
+            <h2 class="section-heading" id="deskHeading">Official Relations Desk &amp; Partnership Brief</h2>
+            <p class="section-sub">
               Correspond directly with our External Relations Directorate or submit a structured partnership brief below for formal registration and leadership review.
             </p>
           </div>
@@ -238,34 +198,34 @@
           <!-- Left Column: Official Relations Desk Info Card -->
           <aside class="desk-card" aria-label="Official Relations Desk Information">
             <div class="desk-card__top">
-              <span class="tag-badge tag-badge--rel" data-i18n="rel.desk.cardBadge">Official Relations Desk</span>
-              <h3 class="desk-card__title" data-i18n="rel.desk.cardTitle">Direct Correspondence &amp; Governance</h3>
-              <p class="desk-card__desc" data-i18n="rel.desk.cardDesc">
+              <span class="tag-badge tag-badge--rel">Official Relations Desk</span>
+              <h3 class="desk-card__title">Direct Correspondence &amp; Governance</h3>
+              <p class="desk-card__desc">
                 For university memoranda of understanding, academic sponsorship prospectuses, or inter-university research alliances, contact our Relations Directorate directly.
               </p>
             </div>
 
             <div class="email-box">
-              <span class="email-label" data-i18n="rel.desk.emailLabel">Official Receiving Address</span>
+              <span class="email-label">Official Receiving Address</span>
               <div id="deskEmailDisplay" class="email-address">relations@medicinebank.org</div>
               <div class="email-actions">
-                <button type="button" id="copyEmailBtn" class="mb-btn mb-btn--secondary mb-btn--sm" data-i18n="rel.desk.copyEmailBtn">Copy Official Email</button>
-                <a id="directMailLink" href="mailto:relations@medicinebank.org?subject=Institutional%20Partnership%20Inquiry%20%E2%80%94%20MedicineBank" class="mb-btn mb-btn--ghost mb-btn--sm" data-i18n="rel.desk.directMailBtn">Open in Mail Client</a>
+                <button type="button" id="copyEmailBtn" class="mb-btn mb-btn--secondary mb-btn--sm">Copy Official Email</button>
+                <a id="directMailLink" href="mailto:relations@medicinebank.org?subject=Institutional%20Partnership%20Inquiry%20%E2%80%94%20MedicineBank" class="mb-btn mb-btn--ghost mb-btn--sm">Open in Mail Client</a>
               </div>
             </div>
 
             <div class="desk-meta-list">
               <div class="desk-meta-item">
-                <strong data-i18n="rel.desk.metaOfficeLabel">Campus Office</strong>
-                <span data-i18n="rel.desk.metaOfficeValue">Mansoura National University — Gamasa, Dakahlia, Egypt</span>
+                <strong>Campus Office</strong>
+                <span>Mansoura National University — Gamasa, Dakahlia, Egypt</span>
               </div>
               <div class="desk-meta-item">
-                <strong data-i18n="rel.desk.metaAccredLabel">Institutional Standing</strong>
-                <span data-i18n="rel.desk.metaAccredValue">Accredited March 2026 · Uniting Medicine, Pharmacy &amp; Dentistry</span>
+                <strong>Institutional Standing</strong>
+                <span>Accredited March 2026 · Uniting Medicine, Pharmacy &amp; Dentistry</span>
               </div>
               <div class="desk-meta-item">
-                <strong data-i18n="rel.desk.metaSlaLabel">Desk Response Window</strong>
-                <span data-i18n="rel.desk.metaSlaValue">48–72 Business Hours (Sunday – Thursday)</span>
+                <strong>Desk Response Window</strong>
+                <span>48–72 Business Hours (Sunday – Thursday)</span>
               </div>
             </div>
 
@@ -279,7 +239,7 @@
                 <span>Instagram</span>
               </a>
               <a href="https://youtube.com/@medicinebank.initiative?si=7f8DzbPTSvQMQuYL" target="_blank" rel="noopener noreferrer" aria-label="MedicineBank on YouTube">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07-2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
                 <span>YouTube</span>
               </a>
               <a href="https://discord.gg/jsY3mGPKC4" target="_blank" rel="noopener noreferrer" aria-label="MedicineBank on Discord">
@@ -290,12 +250,12 @@
 
             <div class="desk-brief-box">
               <div class="desk-brief-box__text">
-                <strong class="desk-brief-box__title" data-i18n="rel.desk.briefTitle">Institutional Partnership Dossier</strong>
-                <p class="desk-brief-box__desc" data-i18n="rel.desk.briefDesc">
+                <strong class="desk-brief-box__title">Institutional Partnership Dossier</strong>
+                <p class="desk-brief-box__desc">
                   Print or save a formatted executive brief containing MedicineBank’s accreditation metrics, partnership tracks, and international affiliations ledger.
                 </p>
               </div>
-              <button type="button" id="printBriefBtn" class="mb-btn mb-btn--secondary mb-btn--sm" data-i18n="rel.desk.printBriefBtn">Print / Save Institutional Brief</button>
+              <button type="button" id="printBriefBtn" class="mb-btn mb-btn--secondary mb-btn--sm">Print / Save Institutional Brief</button>
             </div>
           </aside>
 
@@ -303,8 +263,8 @@
           <div class="inquiry-card">
             <form id="partnershipForm" novalidate>
               <div class="inquiry-card__head">
-                <h3 class="inquiry-card__title" data-i18n="rel.form.title">Submit a Partnership Inquiry Brief</h3>
-                <p class="inquiry-card__sub" data-i18n="rel.form.sub">
+                <h3 class="inquiry-card__title">Submit a Partnership Inquiry Brief</h3>
+                <p class="inquiry-card__sub">
                   All fields marked with an asterisk (*) are required for formal Relations Desk logging.
                 </p>
               </div>
@@ -312,7 +272,7 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label class="form-label" for="orgName">
-                    <span data-i18n="rel.form.orgNameLabel">Organization / Institution Name</span>
+                    <span>Organization / Institution Name</span>
                     <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -323,7 +283,6 @@
                     required
                     aria-required="true"
                     aria-describedby="orgNameError"
-                    data-i18n-placeholder="rel.form.orgNamePlaceholder"
                     placeholder="e.g., Faculty of Medicine / Medical Student Association"
                   >
                   <div id="orgNameError" class="field-error" role="alert" aria-live="polite"></div>
@@ -331,7 +290,7 @@
 
                 <div class="form-group">
                   <label class="form-label" for="orgType">
-                    <span data-i18n="rel.form.orgTypeLabel">Organization Type</span>
+                    <span>Organization Type</span>
                     <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <select
@@ -342,13 +301,13 @@
                     aria-required="true"
                     aria-describedby="orgTypeError"
                   >
-                    <option value="" data-i18n="rel.form.orgTypeDefault">Select organization type…</option>
-                    <option value="university" data-i18n="rel.form.orgTypeUniversity">University / Academic Faculty</option>
-                    <option value="student_union" data-i18n="rel.form.orgTypeUnion">Student Union / Medical Society</option>
-                    <option value="research_group" data-i18n="rel.form.orgTypeResearch">Research Institute / Group</option>
-                    <option value="hospital_ngo" data-i18n="rel.form.orgTypeHospital">Teaching Hospital / NGO</option>
-                    <option value="corporate_sponsor" data-i18n="rel.form.orgTypeSponsor">Corporate Sponsor / MedTech</option>
-                    <option value="media_events" data-i18n="rel.form.orgTypeMedia">Conference / Media Partner</option>
+                    <option value="">Select organization type…</option>
+                    <option value="university">University / Academic Faculty</option>
+                    <option value="student_union">Student Union / Medical Society</option>
+                    <option value="research_group">Research Institute / Group</option>
+                    <option value="hospital_ngo">Teaching Hospital / NGO</option>
+                    <option value="corporate_sponsor">Corporate Sponsor / MedTech</option>
+                    <option value="media_events">Conference / Media Partner</option>
                   </select>
                   <div id="orgTypeError" class="field-error" role="alert" aria-live="polite"></div>
                 </div>
@@ -357,7 +316,7 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label class="form-label" for="repName">
-                    <span data-i18n="rel.form.repNameLabel">Representative Name &amp; Role</span>
+                    <span>Representative Name &amp; Role</span>
                     <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -368,7 +327,6 @@
                     required
                     aria-required="true"
                     aria-describedby="repNameError"
-                    data-i18n-placeholder="rel.form.repNamePlaceholder"
                     placeholder="e.g., Dr. Ahmed Hassan — Director of External Affairs"
                   >
                   <div id="repNameError" class="field-error" role="alert" aria-live="polite"></div>
@@ -376,7 +334,7 @@
 
                 <div class="form-group">
                   <label class="form-label" for="repEmail">
-                    <span data-i18n="rel.form.repEmailLabel">Official Email Address</span>
+                    <span>Official Email Address</span>
                     <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <input
@@ -387,7 +345,6 @@
                     required
                     aria-required="true"
                     aria-describedby="repEmailError"
-                    data-i18n-placeholder="rel.form.repEmailPlaceholder"
                     placeholder="name@institution.edu"
                   >
                   <div id="repEmailError" class="field-error" role="alert" aria-live="polite"></div>
@@ -397,7 +354,7 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label class="form-label" for="partnershipTrack">
-                    <span data-i18n="rel.form.trackLabel">Partnership Track</span>
+                    <span>Partnership Track</span>
                     <span class="form-required" aria-hidden="true">*</span>
                   </label>
                   <select
@@ -408,30 +365,30 @@
                     aria-required="true"
                     aria-describedby="partnershipTrackError"
                   >
-                    <option value="" data-i18n="rel.form.trackDefault">Select partnership track…</option>
-                    <option value="academic" data-i18n="rel.form.trackAcademic">Track 01 · Academic &amp; Research</option>
-                    <option value="sponsorship" data-i18n="rel.form.trackSponsorship">Track 02 · Sponsorship &amp; Grants</option>
-                    <option value="media" data-i18n="rel.form.trackMedia">Track 03 · Events &amp; Media</option>
-                    <option value="alliances" data-i18n="rel.form.trackAlliances">Track 04 · Student Alliances</option>
+                    <option value="">Select partnership track…</option>
+                    <option value="academic">Track 01 · Academic &amp; Research</option>
+                    <option value="sponsorship">Track 02 · Sponsorship &amp; Grants</option>
+                    <option value="media">Track 03 · Events &amp; Media</option>
+                    <option value="alliances">Track 04 · Student Alliances</option>
                   </select>
                   <div id="partnershipTrackError" class="field-error" role="alert" aria-live="polite"></div>
                 </div>
 
                 <div class="form-group">
                   <label class="form-label" for="followUpMode">
-                    <span data-i18n="rel.form.followUpLabel">Preferred Alignment Channel</span>
+                    <span>Preferred Alignment Channel</span>
                   </label>
                   <select id="followUpMode" name="followUpMode" class="form-control">
-                    <option value="email_dossier" data-i18n="rel.form.followUpEmail">Email Correspondence</option>
-                    <option value="alignment_call" data-i18n="rel.form.followUpCall">Virtual Alignment Call</option>
-                    <option value="campus_visit" data-i18n="rel.form.followUpCampus">On-Campus Meeting (MNU)</option>
+                    <option value="email_dossier">Email Correspondence</option>
+                    <option value="alignment_call">Virtual Alignment Call</option>
+                    <option value="campus_visit">On-Campus Meeting (MNU)</option>
                   </select>
                 </div>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="proposalScope">
-                  <span data-i18n="rel.form.scopeLabel">Proposed Scope &amp; Objectives</span>
+                  <span>Proposed Scope &amp; Objectives</span>
                   <span class="form-required" aria-hidden="true">*</span>
                 </label>
                 <textarea
@@ -443,15 +400,14 @@
                   minlength="20"
                   aria-required="true"
                   aria-describedby="proposalScopeError"
-                  data-i18n-placeholder="rel.form.scopePlaceholder"
                   placeholder="Outline your proposed collaboration objectives, target cohorts or deliverables, estimated timeline, and institutional expectations (minimum 20 characters)..."
                 ></textarea>
                 <div id="proposalScopeError" class="field-error" role="alert" aria-live="polite"></div>
               </div>
 
               <div class="form-submit-row">
-                <button type="submit" id="submitInquiryBtn" class="mb-btn mb-btn--primary-rel" data-i18n="rel.form.submitBtn">Generate &amp; Dispatch Partnership Brief</button>
-                <p class="form-note" data-i18n="rel.form.slaNote">
+                <button type="submit" id="submitInquiryBtn" class="mb-btn mb-btn--primary-rel">Generate &amp; Dispatch Partnership Brief</button>
+                <p class="form-note">
                   Logged with an official MBI-REL reference code. Reviewed by the External Relations Directorate within 48–72 business hours.
                 </p>
               </div>
@@ -461,15 +417,15 @@
             <div id="inquirySuccess" class="success-card" role="region" aria-live="polite" hidden>
               <div class="success-icon" aria-hidden="true">✓</div>
               <div class="success-ref" id="inquiryRefBadge">MBI-REL-2026-0000</div>
-              <h3 class="success-title" data-i18n="rel.success.title">Partnership Brief Logged &amp; Ready for Dispatch</h3>
-              <p class="success-desc" data-i18n="rel.success.desc">
+              <h3 class="success-title">Partnership Brief Logged &amp; Ready for Dispatch</h3>
+              <p class="success-desc">
                 Your institutional inquiry has been assigned a formal reference ID and formatted below. Copy the dossier for your records or open the pre-addressed email draft to relations@medicinebank.org.
               </p>
               <pre id="inquirySummaryBox" class="success-summary-box" tabindex="0" aria-label="Formatted Institutional Partnership Brief"></pre>
               <div class="success-actions">
-                <button type="button" id="copySummaryBtn" class="mb-btn mb-btn--primary-rel" data-i18n="rel.success.copyBtn">Copy Formatted Summary</button>
-                <a id="openMailDraftBtn" href="mailto:relations@medicinebank.org" class="mb-btn mb-btn--secondary" data-i18n="rel.success.mailBtn">Open Pre-Filled Email Draft</a>
-                <button type="button" id="resetInquiryBtn" class="mb-btn mb-btn--ghost" data-i18n="rel.success.resetBtn">Submit Another Inquiry</button>
+                <button type="button" id="copySummaryBtn" class="mb-btn mb-btn--primary-rel">Copy Formatted Summary</button>
+                <a id="openMailDraftBtn" href="mailto:relations@medicinebank.org" class="mb-btn mb-btn--secondary">Open Pre-Filled Email Draft</a>
+                <button type="button" id="resetInquiryBtn" class="mb-btn mb-btn--ghost">Submit Another Inquiry</button>
               </div>
             </div>
           </div>
@@ -482,9 +438,9 @@
       <div class="inner">
         <div class="section-heading-row">
           <div>
-            <span class="section-eyebrow" data-i18n="rel.affiliations.eyebrow">Verified Institutional Ledger</span>
-            <h2 class="section-heading" id="affiliationsHeading" data-i18n="rel.affiliations.heading">Accreditation, International &amp; Regional Relations</h2>
-            <p class="section-sub" data-i18n="rel.affiliations.sub">
+            <span class="section-eyebrow">Verified Institutional Ledger</span>
+            <h2 class="section-heading" id="affiliationsHeading">Accreditation, International &amp; Regional Relations</h2>
+            <p class="section-sub">
               Authentic institutional record of MedicineBank’s accreditation under Mansoura National University, active technical partnerships, completed multi-country symposia, and bilateral research agreements.
             </p>
           </div>
@@ -494,56 +450,43 @@
     </section>
   </main>
 
-  <!-- Solid Obsidian Footer (matching medicinebank.org/about.php) -->
+  <!-- FOOTER -->
   <footer id="contact">
     <div class="footer-inner">
-      <div class="footer-col">
-        <a href="index.html" class="footer-logo" aria-label="MedicineBank Home">
-          <img src="IMG_8013.png" alt="MedicineBank — MansNU MBI">
-        </a>
-        <p class="footer-desc" data-i18n="footer.desc">
-          A student-led academic and research ecosystem uniting Medicine, Pharmacy, and Dentistry cohorts through open-access educational infrastructure, peer-reviewed research training, and clinical media.
-        </p>
-        <p class="footer-accred" data-i18n="footer.accred">
-          Officially Accredited by Mansoura National University · March 2026
-        </p>
+      <div>
+        <div class="footer-logo">
+          <img src="IMG_8013.png" alt="MedicineBank" />
+        </div>
+        <p class="footer-desc">A student-driven foundation fostering academic excellence, research innovation, and global connectivity — serving medical students across Egypt and the Arab region.</p>
+        <p class="footer-accred">Accredited by Mansoura National University · March 2026</p>
       </div>
-      <div class="footer-col">
-        <h2 class="footer-col-title" data-i18n="footer.followUs">Follow Us</h2>
+      <div>
+        <p class="footer-col-title">Follow Us</p>
         <div class="social-icons">
-          <a href="https://www.linkedin.com/company/medicinebank/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
+          <a href="https://www.instagram.com/medicinebank.in?igsh=MXUzdmx6YXM3cW1xeQ==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308C2.495 19.483 2.225 18.216 2.163 16.85 2.105 15.584 2.093 15.204 2.093 12s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608C4.446 2.495 5.713 2.225 7.079 2.163 8.345 2.105 8.725 2.093 12 2.093zm0-2.163C8.741 0 8.332.013 7.052.072 5.197.157 3.355.673 1.998 2.03.641 3.387.125 5.229.04 7.084-.019 8.364 0 8.773 0 12c0 3.227.013 3.636.072 4.916.085 1.855.601 3.697 1.958 5.054 1.357 1.357 3.199 1.873 5.054 1.958C8.364 23.987 8.773 24 12 24c3.227 0 3.636-.013 4.916-.072 1.855-.085 3.697-.601 5.054-1.958 1.357-1.357 1.873-3.199 1.958-5.054.059-1.28.072-1.689.072-4.916 0-3.227-.013-3.636-.072-4.916-.085-1.855-.601-3.697-1.958-5.054C20.613.673 18.771.157 16.916.072 15.636.013 15.227 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
           </a>
-          <a href="https://www.instagram.com/medicinebank.in?igsh=MXUzdmx6YXM3cW1xeQ==" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
-            </svg>
+          <a href="https://www.linkedin.com/company/medicinebank/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
-          <a href="https://youtube.com/@medicinebank.initiative?si=7f8DzbPTSvQMQuYL" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
-            </svg>
+          <a href="https://discord.gg/jsY3mGPKC4" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Discord">
+            <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           </a>
-          <a href="https://discord.gg/jsY3mGPKC4" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/>
-            </svg>
+          <a href="https://youtube.com/@medicinebank.initiative?si=7f8DzbPTSvQMQuYL" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
       </div>
     </div>
     <hr class="footer-divider">
     <div class="footer-bottom">
-      <span data-i18n="footer.copyright">&copy; 2026 MedicineBank Initiative (MansNU MBI). All rights reserved.</span>
-      <span data-i18n="footer.location">Mansoura National University — Dakahlia, Egypt</span>
-      <a href="mailto:relations@medicinebank.org" data-i18n="footer.contactUs">Contact Us</a>
+      <span>© 2026 MedicineBank Initiative</span>
+      <span>Dakahlia, Egypt</span>
+      <a href="relations.html#inquiry-desk">Contact Us</a>
     </div>
   </footer>
 
-  <!-- Scripts in Exact Required Order -->
-  <script src="js/i18n.js"></script>
+  <!-- Scripts -->
   <script src="js/mb-chrome.js"></script>
   <script src="js/relations-config.js"></script>
   <script src="js/relations.js"></script>
