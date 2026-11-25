@@ -49,6 +49,18 @@
     return 'status-pill--live';
   }
 
+  function renderStatusPill(status, label) {
+    var statusClass = getStatusClass(status);
+    return (
+      '<span class="status-pill ' +
+      statusClass +
+      '">' +
+      '<span class="status-pill__dot" aria-hidden="true"></span>' +
+      escapeHtml(label) +
+      '</span>'
+    );
+  }
+
   function openModalById(modalId) {
     var el = document.getElementById(modalId);
     if (!el) return;
@@ -111,12 +123,8 @@
 
     var html = flagships
       .map(function (item) {
-        var cardClass = item.flagshipPrimary
-          ? 'flagship-card flagship-card--primary'
-          : 'flagship-card';
-        var statusClass = getStatusClass(item.status);
-
         var capsHtml = (item.capabilities || [])
+          .slice(0, 3)
           .map(function (cap) {
             return '<span class="cap-chip">' + escapeHtml(cap) + '</span>';
           })
@@ -127,52 +135,43 @@
           secondaryBtnHtml =
             '<a href="' +
             escapeHtml(item.secondaryUrl) +
-            '" class="mb-btn mb-btn--secondary" target="_blank" rel="noopener noreferrer">' +
+            '" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">' +
             escapeHtml(item.secondaryCta) +
             ' <span aria-hidden="true">↗</span></a>';
         }
 
         return (
-          '<article class="' +
-          cardClass +
-          '" style="display:flex;flex-direction:column;" data-platform-id="' +
+          '<article class="info-card platform-card" data-platform-id="' +
           escapeHtml(item.id) +
           '">' +
-          '<div class="flagship-card__top">' +
-          '<span class="flagship-card__eyebrow">' +
-          escapeHtml(item.eyebrow) +
-          '</span>' +
-          '<span class="status-pill ' +
-          statusClass +
-          '">' +
-          escapeHtml(item.statusLabel) +
-          '</span>' +
-          '</div>' +
-          '<h3 class="flagship-card__title">' +
-          escapeHtml(item.title) +
-          '</h3>' +
-          '<p class="flagship-card__desc">' +
-          escapeHtml(item.shortDesc) +
-          '</p>' +
-          '<div class="flagship-card__caps" aria-label="Capabilities">' +
-          capsHtml +
-          '</div>' +
-          '<div class="flagship-card__meta" style="margin-top:auto;">' +
+          '<div class="platform-card__top">' +
           '<span class="tool-code">' +
           escapeHtml(item.code) +
           '</span>' +
+          renderStatusPill(item.status, item.statusLabel) +
+          '</div>' +
+          '<h3 class="platform-card__title">' +
+          escapeHtml(item.title) +
+          '</h3>' +
+          '<p class="platform-card__desc">' +
+          escapeHtml(item.shortDesc) +
+          '</p>' +
+          '<div class="platform-card__caps" aria-label="Capabilities">' +
+          capsHtml +
+          '</div>' +
+          '<div class="platform-card__meta">' +
           '<span>' +
           escapeHtml(item.meta) +
           '</span>' +
           '</div>' +
-          '<div class="flagship-card__actions">' +
+          '<div class="platform-card__actions">' +
           '<a href="' +
           escapeHtml(item.url) +
-          '" class="mb-btn mb-btn--primary-log" target="_blank" rel="noopener noreferrer">' +
+          '" class="btn btn-solid btn-sm" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(item.primaryCta) +
           ' <span aria-hidden="true">↗</span></a>' +
           secondaryBtnHtml +
-          '<button type="button" class="mb-btn mb-btn--ghost" data-quick-guide="' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-quick-guide="' +
           escapeHtml(item.id) +
           '">' +
           escapeHtml(item.quickGuideCta) +
@@ -193,10 +192,12 @@
     var html = DATA.categories
       .map(function (cat) {
         var isActive = state.activeCategory === cat.id;
-        var activeClass = isActive ? ' active is-active' : '';
+        var activeClass = isActive ? ' active' : '';
         return (
-          '<button type="button" class="filter-pill filter-pill--log' +
+          '<button type="button" class="filter-pill' +
           activeClass +
+          '" role="tab" aria-selected="' +
+          (isActive ? 'true' : 'false') +
           '" data-category="' +
           escapeHtml(cat.id) +
           '" aria-pressed="' +
@@ -275,55 +276,42 @@
 
     var html = filtered
       .map(function (item) {
-        var statusClass = getStatusClass(item.status);
         var categoryLabel = getCategoryLabel(item.category);
 
-        var tagsHtml = (item.capabilities || [])
-          .slice(0, 3)
-          .map(function (cap) {
-            return '<span class="cap-chip">' + escapeHtml(cap) + '</span>';
-          })
-          .join('');
-
         return (
-          '<article class="tool-card" data-platform-id="' +
+          '<article class="info-card tool-row" data-platform-id="' +
           escapeHtml(item.id) +
           '" data-category="' +
           escapeHtml(item.category) +
           '">' +
-          '<div class="tool-card__head">' +
+          '<div class="tool-row__main">' +
+          '<div class="tool-row__top">' +
           '<span class="tool-code">' +
           escapeHtml(item.code) +
           '</span>' +
-          '<span class="status-pill ' +
-          statusClass +
-          '">' +
-          escapeHtml(item.statusLabel) +
-          '</span>' +
+          renderStatusPill(item.status, item.statusLabel) +
           '</div>' +
-          '<h3 class="tool-card__title">' +
+          '<h3 class="tool-row__title">' +
           escapeHtml(item.title) +
           '</h3>' +
-          '<p class="tool-card__desc">' +
+          '<p class="tool-row__desc">' +
           escapeHtml(item.shortDesc) +
           '</p>' +
-          '<div class="tool-card__tags">' +
-          tagsHtml +
-          '</div>' +
-          '<div class="tool-card__meta">' +
+          '<div class="tool-row__meta">' +
           '<span>' +
           escapeHtml(categoryLabel) +
           '</span> · <span>' +
           escapeHtml(item.meta) +
           '</span>' +
           '</div>' +
-          '<div class="tool-card__footer">' +
+          '</div>' +
+          '<div class="tool-row__actions">' +
           '<a href="' +
           escapeHtml(item.url) +
-          '" class="mb-btn mb-btn--primary-log mb-btn--sm" target="_blank" rel="noopener noreferrer">' +
+          '" class="btn btn-solid btn-sm" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(item.primaryCta) +
           ' <span aria-hidden="true">↗</span></a>' +
-          '<button type="button" class="mb-btn mb-btn--secondary mb-btn--sm" data-quick-guide="' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-quick-guide="' +
           escapeHtml(item.id) +
           '">' +
           escapeHtml(item.quickGuideCta) +
@@ -361,17 +349,12 @@
     if (titleEl) titleEl.textContent = tool.title;
 
     if (badgeRowEl) {
-      var statusClass = getStatusClass(tool.status);
       badgeRowEl.innerHTML =
         '<span class="tool-code">' +
         escapeHtml(tool.code) +
         '</span> ' +
-        '<span class="status-pill ' +
-        statusClass +
-        '">' +
-        escapeHtml(tool.statusLabel) +
-        '</span> ' +
-        '<span class="flagship-card__eyebrow">' +
+        renderStatusPill(tool.status, tool.statusLabel) +
+        ' <span style="font-size:12px;color:var(--text-tertiary);font-weight:500;">' +
         escapeHtml(tool.meta) +
         '</span>';
     }

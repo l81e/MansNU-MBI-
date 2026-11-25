@@ -107,113 +107,89 @@
     </ul>
   </nav>
 
-  <!-- Main Content -->
-  <main id="mainContent">
-    <!-- Section 1: Logistics Institutional Hero & KPI Strip -->
-    <section class="sector-hero sector-hero--logistics" aria-labelledby="logisticsHeroTitle">
-      <div class="inner sector-hero__inner">
-        <span class="tag-badge tag-badge--log">Logistics Sector · Technical Infrastructure</span>
-        <h1 id="logisticsHeroTitle" class="sector-title">Academic Infrastructure &amp; Student Tools</h1>
-        <p class="sector-dek">
-          The Logistics Sector serves as the engineering and technical backbone of the MedicineBank Initiative at Mansoura National University — operating resilient academic repositories, offline-first spaced-repetition workstations, scientific publishing infrastructure, and campus governance portals for Medicine, Pharmacy, and Dentistry cohorts.
+  <!-- Main Content (Unified 800px .main-container matching membership.php) -->
+  <main id="mainContent" class="main-container">
+    <span class="page-title-badge badge-log">Logistics Sector</span>
+    <h1 class="page-title">Academic Infrastructure &amp; Tools</h1>
+    <p class="page-sub">
+      The technical backbone of MedicineBank Initiative at Mansoura National University — connecting students to open academic repositories, FSRS-5 spaced-repetition decks, scientific publishing, and campus governance tools.
+    </p>
+
+    <!-- Impact KPI Strip -->
+    <div class="kpi-strip" aria-label="Logistics Sector Impact Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Students</div>
+        <div class="kpi-value">2,000+</div>
+        <div class="kpi-sub">MedicineBank.org repository</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cohort Members</div>
+        <div class="kpi-value">3,179</div>
+        <div class="kpi-sub">MNU medical cohorts 2–5</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Student Platforms</div>
+        <div class="kpi-value">5</div>
+        <div class="kpi-sub">Public academic utilities</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Access</div>
+        <div class="kpi-value">3 Colleges</div>
+        <div class="kpi-sub">Medicine · Pharmacy · Dentistry</div>
+      </div>
+    </div>
+
+    <!-- Section 1: Flagship Academic Platforms (#flagship) -->
+    <section id="flagship" class="content-section" aria-labelledby="flagshipHeading">
+      <div class="section-label">Core Platforms</div>
+      <h2 id="flagshipHeading" class="section-title">Flagship Academic Platforms</h2>
+      <p class="section-desc">
+        Primary student workstations engineered by the Logistics Sector for Mansoura National University.
+      </p>
+      <div id="flagshipGrid" class="flagship-grid"></div>
+    </section>
+
+    <!-- Section 2: Student Platforms & Tools Directory (#directory) -->
+    <section id="directory" class="content-section" aria-labelledby="directoryHeading">
+      <div class="section-label">Complete Directory</div>
+      <h2 id="directoryHeading" class="section-title">Student Platforms &amp; Tools</h2>
+      <p class="section-desc">
+        Filter by category or search across all live student-facing platforms operated and incubated by MedicineBank.
+      </p>
+
+      <div class="directory-controls">
+        <div id="categoryFilters" class="filter-strip" role="tablist" aria-label="Filter platforms by category"></div>
+        <div class="directory-search-row">
+          <label class="sr-only" for="toolFilterInput">Filter platforms</label>
+          <input type="search" id="toolFilterInput" class="form-control" placeholder="Search platforms by name, code, or purpose..." autocomplete="off">
+          <p id="directoryCount" class="directory-count" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div id="toolsGrid" class="tools-list"></div>
+
+      <div id="toolsEmptyState" class="info-card empty-state" hidden style="display:none;">
+        <h3>No matching student platforms found</h3>
+        <p>
+          No tools matched your active category or keyword filter. Reset the filters to view all 5 verified MedicineBank platforms.
         </p>
-        <div class="sector-hero__actions">
-          <a href="#flagship" class="mb-btn mb-btn--primary-log">Explore Flagship Platforms</a>
-          <a href="#directory" class="mb-btn mb-btn--secondary">Browse Full Directory</a>
-        </div>
-
-        <div class="kpi-strip" aria-label="Logistics Sector Impact Metrics">
-          <div class="kpi-card">
-            <div class="kpi-value">2,000+</div>
-            <div class="kpi-label">Active Platform Students</div>
-            <div class="kpi-sub">Daily academic &amp; repository users on MedicineBank.org</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">3,179</div>
-            <div class="kpi-label">Represented Cohort Members</div>
-            <div class="kpi-sub">Serving MNU medical cohorts 2 through 5</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">5</div>
-            <div class="kpi-label">Production Student Platforms</div>
-            <div class="kpi-sub">Publicly accessible digital academic utilities</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-value">3 Colleges</div>
-            <div class="kpi-label">Open Access Mandate</div>
-            <div class="kpi-sub">Uniting Medicine, Pharmacy &amp; Dentistry at MansNU</div>
-          </div>
-        </div>
+        <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">Clear Filters</button>
       </div>
     </section>
 
-    <!-- Section 2: Flagship Academic Platforms (#flagship) -->
-    <section id="flagship" class="sector-section" aria-labelledby="flagshipHeading">
-      <div class="inner">
-        <div class="section-heading-row">
-          <span class="section-eyebrow">Core Production Systems</span>
-          <h2 id="flagshipHeading" class="section-heading">Flagship Academic Platforms</h2>
-          <p class="section-sub">
-            Primary student workstations engineered to bridge curriculum distribution gaps and power evidence-based clinical recall across Mansoura National University.
+    <!-- Section 3: Open Academic Infrastructure Governance Card -->
+    <section class="content-section" aria-labelledby="governanceHeading">
+      <div class="info-card governance-card">
+        <div class="governance-card__copy">
+          <h2 id="governanceHeading" class="governance-card__title" style="font-family:'Inter',sans-serif;font-size:17px;font-weight:700;margin:0 0 6px;color:var(--text-primary);">Open Academic Infrastructure</h2>
+          <p class="governance-card__desc" style="margin:0;font-size:13.5px;line-height:1.6;color:var(--text-secondary);">
+            Every student platform in the MedicineBank ecosystem operates with zero paywalls for enrolled cohorts, while internal indexing utilities remain isolated for institutional clarity and security.
           </p>
         </div>
-
-        <div id="flagshipGrid" class="flagship-grid"></div>
-      </div>
-    </section>
-
-    <!-- Section 3: Student Platforms & Tools Directory (#directory) -->
-    <section id="directory" class="sector-section sector-section--alt" aria-labelledby="directoryHeading">
-      <div class="inner">
-        <div class="section-heading-row">
-          <span class="section-eyebrow">Verified Public Infrastructure</span>
-          <h2 id="directoryHeading" class="section-heading">Student Platforms &amp; Tools Directory</h2>
-          <p class="section-sub">
-            Filter by functional domain or search by keyword across all live student-facing platforms operated and incubated by the Logistics Sector.
-          </p>
-        </div>
-
-        <div class="directory-toolbar">
-          <div id="categoryFilters" class="filter-strip" role="group" aria-label="Filter platforms by category"></div>
-          <div class="directory-search-wrap">
-            <label for="toolFilterInput" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Filter Logistics platforms by keyword</label>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="toolFilterInput" class="form-control" placeholder="Search tools by name, code (DATA, ANKI, PUB…), or capability…" autocomplete="off">
-          </div>
-          <div id="directoryCount" class="directory-count" aria-live="polite"></div>
-        </div>
-
-        <div id="toolsGrid" class="tools-grid"></div>
-
-        <div id="toolsEmptyState" class="empty-state" hidden style="display:none;">
-          <h3>No matching student platforms found</h3>
-          <p>
-            No tools matched your active category or keyword filter. Reset the filters to view all 5 verified MedicineBank platforms.
-          </p>
-          <button type="button" id="clearFiltersBtn" class="mb-btn mb-btn--secondary">Clear Filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Infrastructure Governance & Tool Proposal Band -->
-    <section class="sector-section" aria-labelledby="governanceHeading">
-      <div class="inner">
-        <div class="governance-band">
-          <div class="governance-band__copy">
-            <span class="section-eyebrow">Infrastructure Maintenance &amp; Open Access Governance</span>
-            <h2 id="governanceHeading" class="section-heading">Maintained for Continuous Academic Reliability</h2>
-            <p class="section-sub">
-              Every platform in the MedicineBank Logistics ecosystem is maintained with zero paywalls for enrolled students. Internal indexing utilities and administrative tooling are isolated from public directories to ensure clarity, security, and institutional resilience.
-            </p>
-          </div>
-          <div class="governance-band__actions">
-            <button type="button" id="openSuggestModalBtn" class="mb-btn mb-btn--primary-log">
-              Propose a Tool or Report an Issue
-            </button>
-          </div>
+        <div class="governance-card__actions">
+          <button type="button" id="openSuggestModalBtn" class="btn btn-secondary">
+            Propose a Tool or Report Issue
+          </button>
         </div>
       </div>
     </section>
@@ -229,22 +205,22 @@
       <div class="modal-body">
         <div id="toolModalBadges" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;"></div>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Platform Overview</h3>
-        <p id="toolModalOverview" style="margin:0 0 16px;line-height:1.65;"></p>
+        <h3 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-tertiary);">Platform Overview</h3>
+        <p id="toolModalOverview" style="margin:0 0 16px;font-size:14px;line-height:1.65;color:var(--text-secondary);"></p>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Key Technical Capabilities</h3>
+        <h3 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-tertiary);">Key Technical Capabilities</h3>
         <ul id="toolModalCapsList" class="modal-list"></ul>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Getting Started &amp; Offline Workflow</h3>
+        <h3 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-tertiary);">Getting Started &amp; Offline Workflow</h3>
         <ul id="toolModalStepsList" class="modal-list"></ul>
 
-        <h3 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-secondary);">Intended Cohort &amp; Audience</h3>
-        <p id="toolModalAudience" style="margin:0;line-height:1.6;"></p>
+        <h3 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px;color:var(--text-tertiary);">Intended Cohort &amp; Audience</h3>
+        <p id="toolModalAudience" style="margin:0;font-size:13.5px;line-height:1.6;color:var(--text-secondary);"></p>
       </div>
       <div class="modal-footer">
-        <a id="toolModalPrimaryCta" href="https://medicinebank.org" class="mb-btn mb-btn--primary-log" target="_blank" rel="noopener noreferrer">Launch Platform ↗</a>
-        <a id="toolModalSecondaryCta" href="https://data.medicinebank.org/flash.html" class="mb-btn mb-btn--secondary" target="_blank" rel="noopener noreferrer" hidden style="display:none;">Launch FSRS-5 ↗</a>
-        <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="toolModal">Close Window</button>
+        <a id="toolModalPrimaryCta" href="https://medicinebank.org" class="btn btn-solid btn-sm" target="_blank" rel="noopener noreferrer">Launch Platform ↗</a>
+        <a id="toolModalSecondaryCta" href="https://data.medicinebank.org/flash.html" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer" hidden style="display:none;">Launch FSRS-5 ↗</a>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="toolModal">Close</button>
       </div>
     </div>
   </div>
@@ -257,7 +233,7 @@
         <button type="button" class="modal-close" data-close-modal="suggestModal" aria-label="Close proposal form">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.93rem;line-height:1.55;">
+        <p style="margin:0 0 16px;color:var(--text-secondary);font-size:14px;line-height:1.55;">
           Submit a technical report, broken link alert, or new student platform proposal directly to the MedicineBank Logistics Engineering Desk.
         </p>
         <form id="suggestToolForm" novalidate>
@@ -294,9 +270,9 @@
           </div>
 
           <div class="modal-footer" style="padding-inline:0;padding-bottom:0;margin-top:16px;">
-            <button type="submit" id="submitSuggestBtn" class="mb-btn mb-btn--primary-log">Send via Email Desk</button>
-            <button type="button" id="copySuggestSummaryBtn" class="mb-btn mb-btn--secondary">Copy Report Summary</button>
-            <button type="button" class="mb-btn mb-btn--ghost" data-close-modal="suggestModal">Close Window</button>
+            <button type="submit" id="submitSuggestBtn" class="btn btn-solid">Send via Email Desk</button>
+            <button type="button" id="copySuggestSummaryBtn" class="btn btn-secondary">Copy Report Summary</button>
+            <button type="button" class="btn btn-secondary" data-close-modal="suggestModal">Close</button>
           </div>
         </form>
       </div>

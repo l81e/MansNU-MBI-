@@ -125,7 +125,7 @@
           .join('');
 
         return (
-          '<article class="track-card' +
+          '<article class="info-card track-card' +
           (isSelected ? ' is-selected' : '') +
           '" role="listitem" tabindex="0" data-track-id="' +
           escapeHtml(track.id) +
@@ -136,7 +136,7 @@
           '<div class="track-card__icon">' +
           getTrackIconSvg(track.icon) +
           '</div>' +
-          '<span class="track-card__badge">' +
+          '<span class="track-card__tag track-card__badge">' +
           escapeHtml(badge) +
           '</span>' +
           '</div>' +
@@ -150,9 +150,9 @@
           bulletsHtml +
           '</ul>' +
           '<div class="track-card__cta">' +
-          '<button type="button" class="mb-btn ' +
-          (isSelected ? 'mb-btn--primary-rel' : 'mb-btn--secondary') +
-          ' mb-btn--sm track-select-btn" data-track-id="' +
+          '<button type="button" class="btn ' +
+          (isSelected ? 'btn-solid' : 'btn-secondary') +
+          ' btn-sm track-select-btn" data-track-id="' +
           escapeHtml(track.id) +
           '">' +
           '<span>' +
@@ -214,7 +214,7 @@
     grid.innerHTML = steps
       .map(function (step) {
         return (
-          '<article class="protocol-step" role="listitem">' +
+          '<article class="info-card protocol-step" role="listitem">' +
           '<div class="protocol-step__num">' +
           escapeHtml(step.num) +
           '</div>' +
@@ -240,7 +240,7 @@
         var statusClass = 'status-pill--' + (item.status || 'active');
 
         return (
-          '<article class="affiliation-card' +
+          '<article class="info-card affiliation-card' +
           (item.isHome ? ' affiliation-card--home' : '') +
           '" role="listitem" data-affiliation-id="' +
           escapeHtml(item.id) +
@@ -249,6 +249,7 @@
           '<span class="status-pill ' +
           escapeHtml(statusClass) +
           '">' +
+          '<span class="status-pill__dot" aria-hidden="true"></span>' +
           escapeHtml(item.statusLabel || '') +
           '</span>' +
           '</div>' +
@@ -462,6 +463,7 @@
 
     var successCard = document.getElementById('inquirySuccess');
     var formEl = document.getElementById('partnershipForm');
+    var formCardEl = document.getElementById('inquiryFormCard');
 
     if (firstInvalid) {
       if (successCard) {
@@ -493,13 +495,22 @@
     var summaryText = buildSummaryDossier(lastSubmissionRecord);
 
     var refBadge = document.getElementById('inquiryRefBadge');
-    if (refBadge) refBadge.textContent = refId;
+    var successRef = document.getElementById('successRef');
+    if (refBadge) {
+      refBadge.textContent = refId;
+    } else if (successRef) {
+      successRef.textContent = refId;
+    }
 
     var summaryBox = document.getElementById('inquirySummaryBox');
     if (summaryBox) summaryBox.textContent = summaryText;
 
     dispatchViaAdapter(lastSubmissionRecord, summaryText);
 
+    if (formCardEl) {
+      formCardEl.setAttribute('hidden', '');
+      formCardEl.style.display = 'none';
+    }
     if (formEl) {
       formEl.setAttribute('hidden', '');
     }
@@ -518,8 +529,13 @@
 
   function resetInquiryForm() {
     var formEl = document.getElementById('partnershipForm');
+    var formCardEl = document.getElementById('inquiryFormCard');
     var successCard = document.getElementById('inquirySuccess');
 
+    if (formCardEl) {
+      formCardEl.removeAttribute('hidden');
+      formCardEl.style.display = '';
+    }
     if (formEl) {
       formEl.reset();
       formEl.removeAttribute('hidden');
