@@ -1,7 +1,7 @@
 /* The shared MedicineBank logo, inlined so the site needs no binary assets. */
-/* Generated placeholder artwork + catalogue for the Media sector site.
-   Art is abstract SVG generated locally (no copyrighted media). Replace the
-   ART data URIs with real thumbnail URLs when content is ready. */
+/* Catalogue: real uploads from the MedicineBank Records YouTube channel
+   (@medicinebank.initiative). Cards pull each video's live thumbnail from
+   YouTube; the ART data URIs below remain only as fallback art. */
 const ART = {
   h1: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj48ZGVmcz48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhMGExOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMGIwYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNiZykiLz48cmFkaWFsR3JhZGllbnQgaWQ9ImcxMjAwMjUwIiBjeD0iMC41IiBjeT0iMC41IiByPSIwLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdkMjA0MCIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2QyMDQwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxjaXJjbGUgY3g9IjEyMDAiIGN5PSIyNTAiIHI9IjUyMCIgZmlsbD0idXJsKCNnMTIwMDI1MCkiLz48cmFkaWFsR3JhZGllbnQgaWQ9ImczNTA3MDAiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzQ2MDFhIiBzdG9wLW9wYWNpdHk9IjAuMjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjNDYwMWEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGNpcmNsZSBjeD0iMzUwIiBjeT0iNzAwIiByPSI0NjAiIGZpbGw9InVybCgjZzM1MDcwMCkiLz48cmFkaWFsR3JhZGllbnQgaWQ9Imc4MDA0NTAiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2QxMDI0IiBzdG9wLW9wYWNpdHk9IjAuNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNkMTAyNCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48Y2lyY2xlIGN4PSI4MDAiIGN5PSI0NTAiIHI9IjcwMCIgZmlsbD0idXJsKCNnODAwNDUwKSIvPjxyZWN0IHg9IjE4MSIgeT0iLTIwMCIgd2lkdGg9IjIiIGhlaWdodD0iMTQwMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4wNSIgdHJhbnNmb3JtPSJyb3RhdGUoMTggMTgxIDQwMCkiLz48cmVjdCB4PSI2MzkiIHk9Ii0yMDAiIHdpZHRoPSIyIiBoZWlnaHQ9IjE0MDAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMDUiIHRyYW5zZm9ybT0icm90YXRlKDE4IDYzOSA0MDApIi8+PHJlY3QgeD0iMTE1MCIgeT0iLTIwMCIgd2lkdGg9IjIiIGhlaWdodD0iMTQwMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4wNSIgdHJhbnNmb3JtPSJyb3RhdGUoMTggMTE1MCA0MDApIi8+PHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9IjAuMTYiLz48L3N2Zz4=',
   h2: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIj48ZGVmcz48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzA4MTQyMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBiMGIwYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNiZykiLz48cmFkaWFsR3JhZGllbnQgaWQ9Imc0MDAyMjAiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWE1ZmE4IiBzdG9wLW9wYWNpdHk9IjAuNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFhNWZhOCIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48Y2lyY2xlIGN4PSI0MDAiIGN5PSIyMjAiIHI9IjUyMCIgZmlsbD0idXJsKCNnNDAwMjIwKSIvPjxyYWRpYWxHcmFkaWVudCBpZD0iZzEyNTA2ODAiIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2QyMDQwIiBzdG9wLW9wYWNpdHk9IjAuMzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ZDIwNDAiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGNpcmNsZSBjeD0iMTI1MCIgY3k9IjY4MCIgcj0iNDgwIiBmaWxsPSJ1cmwoI2cxMjUwNjgwKSIvPjxyYWRpYWxHcmFkaWVudCBpZD0iZzgyMDQyMCIgY3g9IjAuNSIgY3k9IjAuNSIgcj0iMC41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZDJjNGEiIHN0b3Atb3BhY2l0eT0iMC41Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQyYzRhIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxjaXJjbGUgY3g9IjgyMCIgY3k9IjQyMCIgcj0iNzIwIiBmaWxsPSJ1cmwoI2c4MjA0MjApIi8+PHJlY3QgeD0iMjIzIiB5PSItMjAwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxNDAwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjA1IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAyMjMgNDAwKSIvPjxyZWN0IHg9IjYyNiIgeT0iLTIwMCIgd2lkdGg9IjIiIGhlaWdodD0iMTQwMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4wNSIgdHJhbnNmb3JtPSJyb3RhdGUoMTggNjI2IDQwMCkiLz48cmVjdCB4PSIxMTA5IiB5PSItMjAwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxNDAwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjA1IiB0cmFuc2Zvcm09InJvdGF0ZSgxOCAxMTA5IDQwMCkiLz48cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iMC4xNiIvPjwvc3ZnPg==',
@@ -32,9 +32,9 @@ const ART = {
   g10: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgNjQwIDcwMCI+PGRlZnM+PGZpbHRlciBpZD0ibiI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMDMwM2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjBiMGIiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ2wiIGN4PSIwLjMiIGN5PSIwLjMiIHI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhOWE4ZiIgc3RvcC1vcGFjaXR5PSIwLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYTlhOGYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI2JnKSIvPjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iNzAwIiBmaWxsPSJ1cmwoI2dsKSIvPjxjaXJjbGUgY3g9IjUzMiIgY3k9IjQzNSIgcj0iMTI5IiBmaWxsPSIjMmE5YThmIiBmaWxsLW9wYWNpdHk9IjAuMTciLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSI2NjIiIHI9IjE3NyIgZmlsbD0iIzJhOWE4ZiIgZmlsbC1vcGFjaXR5PSIwLjA2Ii8+PGNpcmNsZSBjeD0iMjQ1IiBjeT0iNTk1IiByPSIxNDYiIGZpbGw9IiMyYTlhOGYiIGZpbGwtb3BhY2l0eT0iMC4wOSIvPjxjaXJjbGUgY3g9IjM0NyIgY3k9IjY3NCIgcj0iMTk1IiBmaWxsPSIjMmE5YThmIiBmaWxsLW9wYWNpdHk9IjAuMTgiLz48cmVjdCB4PSIxMDgiIHk9IjAiIHdpZHRoPSIxLjUiIGhlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjA2IiB0cmFuc2Zvcm09InJvdGF0ZSgxNCAxMDggMzUwKSIvPjxyZWN0IHg9IjM2NyIgeT0iMCIgd2lkdGg9IjEuNSIgaGVpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMDYiIHRyYW5zZm9ybT0icm90YXRlKDggMzY3IDM1MCkiLz48cmVjdCB4PSI0MjQiIHk9IjAiIHdpZHRoPSIxLjUiIGhlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjA2IiB0cmFuc2Zvcm09InJvdGF0ZSg4IDQyNCAzNTApIi8+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI3MDAiIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iMC4yIi8+PC9zdmc+',
 };
 const HERO_SLIDES = [
-  { img: ART.h1, eyebrow: 'MedicineBank Original · Film', title: 'The White Coat', dek: 'A short film on the first day of clinical years: new coats, real patients, and everything the lectures never mention.', cta: 'Watch now' },
-  { img: ART.h2, eyebrow: 'MedicineBank Original · Series', title: 'Grand Rounds', dek: 'Weekly bedside teaching filmed at MNU hospitals: real cases, real decisions, in ten focused minutes.', cta: 'Watch now' },
-  { img: ART.h3, eyebrow: 'MedicineBank · Podcast', title: 'MedBank Records', dek: 'Every lecture and practical session, recorded daily for MNU students. Press play, catch up, stay ahead.', cta: 'Listen now' },
+  { img: ART.h1, eyebrow: 'MedicineBank Original · Media Sector', title: 'Placebo & Nocebo Effects', dek: 'Our first MBI production: how expectation alone can change symptoms, and what the evidence really shows.', cta: 'Watch now', youtube: 'pl-Eex30GxM' },
+  { img: ART.h2, eyebrow: 'Latest recording · Semester 7', title: 'Epilepsy · Medicine II (Neurology)', dek: 'This week\'s clinical lecture recording from MedicineBank Records, in high quality.', cta: 'Watch now', youtube: 'bfPG6MEYnA4' },
+  { img: ART.h3, eyebrow: 'Latest recording · Semester 7', title: 'Urinary Tract Infection · Pediatrics', dek: 'Recorded lecture from this week\'s uploads on the Records channel.', cta: 'Watch now', youtube: 'x3RblziQxHs' },
 ];
 /* ── YouTube thumbnails ──────────────────────────────────────────
    To show a YouTube video's thumbnail on any card, paste the video
@@ -44,31 +44,37 @@ const HERO_SLIDES = [
    youtube.com/shorts/ID, youtube.com/embed/ID, or the 11-char ID.
    If the thumbnail cannot load, the item's `img` art shows instead. */
 const MEDIA_ITEMS = [
-  { img: ART.p1, kind: 'Film', title: 'The White Coat', sub: 'A short film on the first day of clinical years.', youtube: 'https://youtu.be/0KcxwjTtHZU' },
-  { img: ART.p2, kind: 'Series', title: 'Grand Rounds', sub: 'Weekly bedside teaching, filmed at MNU hospitals.' },
-  { img: ART.p3, kind: 'Podcast', title: 'MedBank Records', sub: 'Daily lecture recordings and practical sessions.', youtube: 'https://youtu.be/ASsGD4GNMnA' },
-  { img: ART.p4, kind: 'Film', title: 'Night Shift', sub: 'Documentary: 12 hours in the emergency room.', youtube: 'https://youtu.be/00R9AMd2sJA' },
-  { img: ART.p5, kind: 'Series', title: 'Anatomy in Ten', sub: 'Ten-minute anatomy refreshers before exams.' },
-  { img: ART.p6, kind: 'Podcast', title: 'Beyond the Textbook', sub: 'Conversations with doctors across the region.', youtube: 'https://youtu.be/AvdOA_5sX08' },
-  { img: ART.p7, kind: 'Film', title: 'Match Day', sub: 'Following MNU students through results day.', youtube: 'https://youtu.be/Y7faimlChD8' },
-  { img: ART.p8, kind: 'Series', title: 'Lab Stories', sub: 'The research benches behind the lectures.' },
-  { img: ART.p9, kind: 'Podcast', title: 'On Call', sub: 'Late-night study talk and exam strategy.', youtube: 'https://youtu.be/CKkD_ZCs9Ew' },
-  { img: ART.p10, kind: 'Film', title: 'Convocation', sub: 'Graduation through the eyes of one family.' },
-  { img: ART.p11, kind: 'Series', title: 'Clinical Skills', sub: 'OSCE stations demonstrated step by step.' },
-  { img: ART.p12, kind: 'Film', title: 'The First Cadaver', sub: 'Anatomy hall, week one: a rite of passage.' },
-  { img: ART.p13, kind: 'Podcast', title: 'Rounds Review', sub: 'Cases debated by students and attendings.' },
-  { img: ART.p14, kind: 'Podcast', title: 'The Viva Room', sub: 'Practice vivas with real examiner feedback.' },
+  { img: ART.p1, kind: 'Original', title: 'Placebo & Nocebo Effects', sub: 'The Media Sector\'s first production.', youtube: 'pl-Eex30GxM' },
+  { img: ART.p2, kind: 'Lecture', title: 'Epilepsy', sub: 'Medicine II (Neurology) · Semester 7', youtube: 'bfPG6MEYnA4' },
+  { img: ART.p3, kind: 'Lecture', title: 'Urinary Tract Infection', sub: 'Pediatrics · Semester 7', youtube: 'x3RblziQxHs' },
+  { img: ART.p4, kind: 'Lecture', title: 'Nephrotic Syndrome', sub: 'Pediatrics · Semester 7', youtube: 'fBkMggEadZ4' },
+  { img: ART.p5, kind: 'Lecture', title: 'Acute Glomerulonephritis', sub: 'Pediatrics · Semester 7', youtube: '8U4sdnTHWEo' },
+  { img: ART.p6, kind: 'Practical', title: 'WHO Labour Care Guide', sub: 'Obstetrics · Semester 7', youtube: 'OJ0XQmJeiAI' },
+  { img: ART.p7, kind: 'Practical', title: 'Urinary Function Tests 2', sub: 'Physiology · Urinary module', youtube: 'iIPUS5qHFpg' },
+  { img: ART.p8, kind: 'Practical', title: 'Urine Analysis', sub: 'Biochemistry · Urinary module', youtube: 'xufYqsJ1bgY' },
+  { img: ART.p9, kind: 'Practical', title: 'Urinary Tract Disease 2', sub: 'Pathology · Urinary module', youtube: 'jFKj0G3J5bw' },
+  { img: ART.p10, kind: 'Practical', title: 'Protein Detection', sub: 'Biochemistry · HBG module', youtube: 'ktCyIViBlqc' },
+  { img: ART.p11, kind: 'Practical', title: 'The Connective Tissue', sub: 'Histology · HBG module', youtube: 'tmqe2-Zo688' },
+  { img: ART.p12, kind: 'Practical', title: 'Urinary System', sub: 'Histology · practical session', youtube: 'pnRmaQtMOAg' },
+  { img: ART.p13, kind: 'Practical', title: 'Stimuli & Gradation', sub: 'Physiology · AEP module', youtube: 'zwYJpofgi5E' },
+  { img: ART.p14, kind: 'Lecture', title: 'Schistosomiasis', sub: 'Parasitology · Urinary module', youtube: '3x2QOpuXX1Q' },
+  { img: ART.p1, kind: 'Lecture', title: 'Obesity', sub: 'Pharmacology · GIT module', youtube: 'XpPm_waCr0w' },
+  { img: ART.p2, kind: 'Lecture', title: 'Nucleotide Metabolism', sub: 'Biochemistry · GIT module', youtube: 'eJQwfqKuOa4' },
+  { img: ART.p3, kind: 'Lecture', title: 'Blood Supply of the GIT', sub: 'Anatomy · GIT module', youtube: 'FdAELPvFIAk' },
+  { img: ART.p4, kind: 'Lecture', title: 'Glomerular Diseases', sub: 'Pathology · Urinary module', youtube: 'Cxyfvy66oIE' },
+  { img: ART.p5, kind: 'Lecture', title: 'Biomedical Significance of Enzymes', sub: 'Biochemistry · HBG module', youtube: 'vr2eDzMY9CU' },
+  { img: ART.p6, kind: 'Lecture', title: 'Great Vessels & Joints (1)', sub: 'Anatomy · AEP module', youtube: 'wzN-PUrnCNI' },
 ];
-const ROWS = { trending: [7, 4, 1, 10, 12, 2, 5], series: [2, 5, 8, 11, 1, 4, 12], podcasts: [3, 6, 9, 13, 14] };
+const ROWS = { trending: [2, 3, 4, 1, 5, 7, 8, 9], series: [2, 3, 4, 5, 6], podcasts: [7, 8, 9, 10, 11, 12, 13] };
 const GALLERY_ITEMS = [
-  { img: ART.g1, title: 'White Coat Ceremony', sub: 'Event coverage · Oct 2026' },
-  { img: ART.g2, title: 'Anatomy Hall, Week One', sub: 'Behind the scenes' },
-  { img: ART.g3, title: 'Night Shift BTS', sub: 'Filming in the ER', youtube: 'https://youtu.be/CoFvg06vo0A' },
-  { img: ART.g4, title: 'Research Posters Day', sub: 'MNU campus' },
-  { img: ART.g5, title: 'Convocation 2026', sub: 'Event coverage' },
-  { img: ART.g6, title: 'Golden Hour Rounds', sub: 'Photo series' },
-  { img: ART.g7, title: 'OSCE Prep', sub: 'Clinical skills lab' },
-  { img: ART.g8, title: 'Library Late Nights', sub: 'Photo series' },
-  { img: ART.g9, title: 'Sports Day', sub: 'Event coverage' },
-  { img: ART.g10, title: 'Lab Week', sub: 'Behind the scenes' },
+  { img: ART.g1, title: 'Schistosomiasis', sub: 'Parasitology · Lecture recording', youtube: '3x2QOpuXX1Q' },
+  { img: ART.g2, title: 'Nucleotide Metabolism', sub: 'Biochemistry · GIT module', youtube: 'eJQwfqKuOa4' },
+  { img: ART.g3, title: 'Glomerular Diseases', sub: 'Pathology · Lecture recording', youtube: 'Cxyfvy66oIE' },
+  { img: ART.g4, title: 'Great Vessels & Joints', sub: 'Anatomy · Lecture recording', youtube: 'wzN-PUrnCNI' },
+  { img: ART.g5, title: 'Nerve Impulse Conduction', sub: 'Physiology · Lecture recording', youtube: 'tBfh4EavTH0' },
+  { img: ART.g6, title: 'NPN Compounds & Renal Function', sub: 'Biochemistry · Urinary module', youtube: 'lSoiurAkmbc' },
+  { img: ART.g7, title: 'Urinary Calculi & Obstruction', sub: 'Pathology · Lecture recording', youtube: '0vtyZevC1Kw' },
+  { img: ART.g8, title: 'Diagnosing UTIs', sub: 'Microbiology · Lecture recording', youtube: '0ysj_YbMEdI' },
+  { img: ART.g9, title: 'The Skin (1)', sub: 'Histology · Lecture recording', youtube: 'tel352uEFuw' },
+  { img: ART.g10, title: 'Development of the Kidney', sub: 'Anatomy · Lecture recording', youtube: 'bAGYJgKgPuk' },
 ];
