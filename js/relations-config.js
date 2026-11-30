@@ -20,10 +20,10 @@
     // Pluggable submission adapter supporting static GitHub Pages ('mailto'),
     // serverless form endpoints ('endpoint' e.g. Formspree / Web3Forms), or 'supabase'.
     INQUIRY_ADAPTER: {
-      mode: 'mailto', // 'mailto' | 'endpoint' | 'supabase'
+      mode: 'supabase', // 'mailto' | 'endpoint' | 'supabase'
       endpointUrl: '', // Drop in Formspree or Web3Forms URL and change mode to 'endpoint'
-      supabaseUrl: '', // Optional Supabase project URL
-      supabaseAnonKey: '', // Optional anon key
+      supabaseUrl: 'https://zlqbyrooiunzcbqmzlod.supabase.co', // MansNU-MBI Backend project
+      supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpscWJ5cm9vaXVuemNicW16bG9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDU5MjYsImV4cCI6MjExMTU4MTkyNn0.XWJQIMVMiBDJ9ushc8lUEDqPTav27s01rNmzALGwpRI', // public anon key (RLS: insert-only)
       supabaseTable: 'partnership_inquiries'
     },
 
