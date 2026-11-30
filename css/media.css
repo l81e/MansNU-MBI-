@@ -332,3 +332,9 @@
 }
 .media-main .section-title { font-size: 1.45rem; font-weight: 700; margin-bottom: 0; }
 @media (max-width: 720px) { .media-main section { padding: 44px 20px; } }
+
+/* Linked cards/tiles and hero buttons (real YouTube content) */
+a.media-card, a.gallery-item { text-decoration: none; color: inherit; display: block; }
+a.media-card { cursor: pointer; }
+a.gallery-item { cursor: pointer; }
+a.hero-btn { text-decoration: none; }
