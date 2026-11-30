@@ -68,6 +68,9 @@
     }
 
     html { background: var(--black); }
+    /* Light theme: the page canvas (and the area behind Safari's toolbars) must be
+       light too, otherwise the black html background shows as a band at the bottom. */
+    html.theme-light-canvas { background: #F5F5F5; }
 
     body {
       --page-bg: transparent;
@@ -529,6 +532,11 @@
   (function () {
     var saved = localStorage.getItem('mb_theme');
     document.body.classList.add(saved === 'theme-dark' ? 'theme-dark' : 'theme-light');
+    if (saved !== 'theme-dark') {
+      document.documentElement.classList.add('theme-light-canvas');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', '#F5F5F5');
+    }
   })();
 </script>
 
@@ -1096,10 +1104,19 @@
   const THEME_KEY = 'mb_theme';
   const THEME_CLASSES = ['theme-light', 'theme-dark'];
 
+  /* Keep the html canvas colour and Safari/Chrome toolbar tint (theme-color) in step with the theme. */
+  function syncMobileChrome(themeClass) {
+    var light = themeClass !== 'theme-dark';
+    document.documentElement.classList.toggle('theme-light-canvas', light);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', light ? '#F5F5F5' : '#0b0b0b');
+  }
+  syncMobileChrome(document.body.classList.contains('theme-dark') ? 'theme-dark' : 'theme-light');
   function applyTheme(themeClass) {
     THEME_CLASSES.forEach(t => document.body.classList.remove(t));
     document.body.classList.add(themeClass);
     localStorage.setItem(THEME_KEY, themeClass);
+    syncMobileChrome(themeClass);
     syncThemePills();
   }
   function syncThemePills() {
