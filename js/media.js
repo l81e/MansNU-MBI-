@@ -49,6 +49,8 @@ function renderHero() {
   var root = document.querySelector('.hero-carousel');
   if (!root || typeof HERO_SLIDES === 'undefined') return;
   var slides = HERO_SLIDES.map(function (s, i) {
+    var vid = youtubeId(s.youtube);
+    var watchUrl = vid ? 'https://www.youtube.com/watch?v=' + vid : 'https://www.youtube.com/@medicinebank.initiative';
     return '<div class="hero-slide' + (i === 0 ? ' active' : '') + '">' +
       itemImg(s, '') +
       '<div class="hero-caption">' +
@@ -56,8 +58,8 @@ function renderHero() {
         '<h1 class="hero-title">' + s.title + '</h1>' +
         '<p class="hero-dek">' + s.dek + '</p>' +
         '<div class="hero-actions">' +
-          '<button class="hero-btn primary" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' + s.cta + '</button>' +
-          '<button class="hero-btn ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>More info</button>' +
+          '<a class="hero-btn primary" href="' + watchUrl + '" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' + s.cta + '</a>' +
+          '<a class="hero-btn ghost" href="https://www.youtube.com/@medicinebank.initiative" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Channel</a>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -66,10 +68,13 @@ function renderHero() {
 }
 
 function cardHTML(m) {
-  return '<div class="media-card" data-kind="' + m.kind + '">' + itemImg(m) +
+  var inner = itemImg(m) +
     '<div class="card-scrim"></div>' +
     '<div class="card-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>' +
-    '<div class="card-meta"><p class="card-kind">' + m.kind + '</p><p class="card-title">' + m.title + '</p><p class="card-sub">' + m.sub + '</p></div></div>';
+    '<div class="card-meta"><p class="card-kind">' + m.kind + '</p><p class="card-title">' + m.title + '</p><p class="card-sub">' + m.sub + '</p></div>';
+  var vid = youtubeId(m.youtube);
+  if (vid) return '<a class="media-card" data-kind="' + m.kind + '" href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+  return '<div class="media-card" data-kind="' + m.kind + '">' + inner + '</div>';
 }
 
 function renderRows() {
@@ -81,8 +86,11 @@ function renderRows() {
 }
 
 function galleryItemHTML(g) {
-  return '<div class="gallery-item">' + itemImg(g) +
-    '<div class="g-scrim"></div><div class="g-meta"><p class="g-title">' + g.title + '</p><p class="g-sub">' + g.sub + '</p></div></div>';
+  var inner = itemImg(g) +
+    '<div class="g-scrim"></div><div class="g-meta"><p class="g-title">' + g.title + '</p><p class="g-sub">' + g.sub + '</p></div>';
+  var vid = youtubeId(g.youtube);
+  if (vid) return '<a class="gallery-item" href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+  return '<div class="gallery-item">' + inner + '</div>';
 }
 
 function renderGalleries() {
