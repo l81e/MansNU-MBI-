@@ -131,6 +131,11 @@
       background-blend-mode: overlay, normal, normal, normal;
     }
     body.theme-dark .bloom-bg { display: none; }
+    /* Light mode: plain neutral background, no colorful gradient shades. */
+    body.theme-light .bloom-bg {
+      background: #F5F5F5 !important;
+      background-image: none !important;
+    }
 
     /* ── HEADER ── */
     .site-header {
