@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&amp;family=Merriweather:wght@300;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mb-shared.css">
+  <link rel="stylesheet" href="css/mb-header.css">
   <link rel="stylesheet" href="css/sectors.css">
   <style>.page-title-badge.badge-res { background: var(--blue); }</style>
 </head>
@@ -27,88 +28,7 @@
 
   <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <a href="index.html" class="logo">
-      <img src="IMG_8013.png" alt="MedicineBank" />
-    </a>
-
-    <div class="header-right">
-      <button class="search-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="burger-btn" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- SEARCH OVERLAY -->
-  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
-    <div class="search-top">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Search research programs, symposia &amp; publishing..." autocomplete="off">
-      </div>
-      <button class="search-close-btn" id="searchCloseBtn" type="button" aria-label="Close search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="search-results" id="searchResults">
-      <div class="newsletter-state">Start typing to search research programs, symposia and publishing.</div>
-    </div>
-  </div>
-
-  <!-- BURGER MENU PANEL -->
-  <nav class="burger-menu" id="burgerMenu" aria-label="Main menu">
-    <div class="menu-account">
-      <a class="menu-account-signed-out" id="acctSignedOut" href="https://medicinebank.org/login.php">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Sign in
-      </a>
-    </div>
-
-    <div class="menu-section-label">Appearance</div>
-    <div class="theme-toggle-row">
-      <button class="theme-pill active" data-theme="theme-light" type="button">Light</button>
-      <button class="theme-pill" data-theme="theme-dark" type="button">Dark</button>
-    </div>
-    <hr>
-
-    <a href="index.html#newsletter">Newsletter</a>
-    <a href="https://medicinebank.org/profile.php">My Profile</a>
-    <a href="https://medicinebank.org/saved.php">Saved Articles</a>
-    <hr>
-
-    <div class="menu-section-label">Quick Links</div>
-    <a class="menu-quicklink" href="https://medicinebank.org/membership.php">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      Membership
-    </a>
-    <a class="menu-quicklink" href="https://medicinebank.org/calendar.php">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      Calendar
-    </a>
-    <a class="menu-quicklink" href="https://medicinebank.org/scope.php">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-      Scope
-    </a>
-    <hr>
-
-    <a href="https://medicinebank.org/about.php">About Us</a>
-    <a href="relations.html#inquiry-desk">Contact</a>
-    <a href="https://medicinebank.org/settings.php">Settings</a>
-  </nav>
-
-  <!-- SECONDARY NAV -->
-  <nav class="secondary-nav" id="secondary-nav" aria-label="Sectors">
-    <ul>
-      <li><a class="sector-tab log" href="logistics.html">Logistics</a></li>
-      <li><a class="sector-tab res is-active" href="research.html" aria-current="page">Research</a></li>
-      <li><a class="sector-tab rel" href="relations.html">Relations</a></li>
-      <li><a class="sector-tab med" href="media.html">Media</a></li>
-    </ul>
-  </nav>
+  <script src="js/mb-header.js" data-active="res" data-search-placeholder="Search research programs, symposia &amp; publishing..." data-search-hint="Start typing to search research programs, symposia and publishing."></script>
 
   <main id="mainContent" class="main-container">
     <span class="page-title-badge badge-res">Research Sector</span>
