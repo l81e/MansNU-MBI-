@@ -72,7 +72,7 @@
     '</div>\n' +
     '<nav class="burger-menu" id="burgerMenu" aria-label="Main menu">\n' +
     '  <div class="menu-account">\n' +
-    '    <a class="menu-account-signed-out" id="acctSignedOut" href="https://medicinebank.org/login.php">' + ICON_USER + ' Sign in</a>\n' +
+    '    <a class="menu-account-signed-out" id="acctSignedOut" href="auth.html">' + ICON_USER + ' Sign in</a>\n' +
     '    <div class="menu-account-signed-in" id="acctSignedIn">\n' +
     '      <div class="account-pfp" id="acctPfp">&ndash;</div>\n' +
     '      <div class="account-stats"><span class="account-name" id="acctName">&ndash;</span><span class="account-substat" id="acctSubstat">&ndash;</span></div>\n' +
@@ -85,8 +85,7 @@
     '  </div>\n' +
     '  <hr>\n' +
     '  ' + newsletterLink + '\n' +
-    '  <a href="https://medicinebank.org/profile.php">My Profile</a>\n' +
-    '  <a href="https://medicinebank.org/saved.php">Saved Articles</a>\n' +
+    '  <a href="auth.html">My Profile</a>\n' +
     '  <hr>\n' +
     '  <div class="menu-section-label">Quick Links</div>\n' +
     '  <a class="menu-quicklink" href="https://medicinebank.org/membership.php">' + ICON_MEMBER + ' Membership</a>\n' +
@@ -95,11 +94,17 @@
     '  <hr>\n' +
     '  <a href="https://medicinebank.org/about.php">About Us</a>\n' +
     '  <a href="' + esc(contactHref) + '">Contact</a>\n' +
-    '  <a href="https://medicinebank.org/settings.php">Settings</a>\n' +
+    '  <a href="auth.html">Settings</a>\n' +
     '</nav>\n' +
     '<nav class="secondary-nav" id="secondary-nav" aria-label="Sectors">\n' +
     '  <ul>\n      ' + tabsHtml + '\n  </ul>\n' +
     '</nav>\n';
 
   script.insertAdjacentHTML('beforebegin', html);
+
+  /* Account system (Supabase Auth, separate MansNU-MBI project) */
+  var authSrc = (script.getAttribute('src') || 'js/mb-header.js').replace(/mb-header\.js.*$/, 'mb-auth.js');
+  var as = document.createElement('script');
+  as.src = authSrc;
+  document.head.appendChild(as);
 })();
