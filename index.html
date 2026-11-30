@@ -15,29 +15,7 @@
 
   <link rel="stylesheet" href="css/mb-header.css" />
 
-  <!-- Firebase Auth (matches Patholytica's login page auth provider) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyBs6V0yY14cuLBXB1nciZ-X0eyAiodC-Ak",
-      authDomain: "patholytica.firebaseapp.com",
-      databaseURL: "https://patholytica-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "patholytica",
-      storageBucket: "patholytica.firebasestorage.app",
-      messagingSenderId: "738430635282",
-      appId: "1:738430635282:web:8451ef380447c7611137cb"
-    };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    window.__mbAuth = auth;
-    onAuthStateChanged(auth, (user) => {
-      window.dispatchEvent(new CustomEvent('mb-auth-changed', { detail: { user } }));
-    });
-  </script>
-
-  <!-- Supabase client (data only — anon/publishable key, RLS-respecting) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/mb-backend.js"></script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -378,6 +356,15 @@
     <div class="newsletter-stack" id="newsletterStack">
       <div class="newsletter-state" id="newsletterState">Loading articles…</div>
     </div>
+    <style>@media(max-width:700px){#nlForm{margin-left:20px;margin-right:20px;max-width:none}}</style>
+    <form id="nlForm" style="padding:20px;margin-top:24px;max-width:520px;border:1px solid var(--divider,rgba(128,128,128,.35));border-radius:12px" novalidate>
+      <p class="label-tag" style="margin-bottom:8px">Stay in the loop</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="nlEmail" type="email" autocomplete="email" placeholder="Your email" aria-label="Email address" style="flex:1;min-width:180px;padding:12px 14px;border-radius:8px;border:1px solid var(--divider,#ccc);background:transparent;color:inherit;font:inherit">
+        <button type="submit" id="nlBtn" style="padding:12px 20px;border-radius:8px;border:1px solid var(--text-primary);background:transparent;color:var(--text-primary);cursor:pointer;font:inherit;font-weight:600">Subscribe</button>
+      </div>
+      <div id="nlMsg" role="status" style="font-size:13px;margin-top:8px"></div>
+    </form>
   </div>
 </section>
 
@@ -418,31 +405,21 @@
 </footer>
 
 <script>
-  const SUPABASE_URL = 'https://ltxgafwywkdcxdlobcah.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0eGdhZnd5d2tkY3hkbG9iY2FoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ5MjU3NzUsImV4cCI6MjEwMDUwMTc3NX0.CR-FvlL1HODWjsD7VrZkWQvg_pEasIhPQBXbSHbbNoE';
-
-  const ARTICLES_TABLE = 'articles';
+  // Content comes from the MansNU-MBI Backend project (js/mb-backend.js).
+  function api(path) {
+    const B = window.MB_BACKEND;
+    return fetch(B.url + '/rest/v1/' + path, { headers: { apikey: B.anonKey } }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
 
   // shortLabel: 3-letter rubric shown on cards (RES/MED/LOG/REL).
   // Logistics uses champagne, Relations uses orange.
   const LIBRARY_META = {
-    888: { label: 'Media',      shortLabel: 'MED', colorVar: '--burg'      },
-    777: { label: 'Research',   shortLabel: 'RES', colorVar: '--blue'      },
-    555: { label: 'Logistics',  shortLabel: 'LOG', colorVar: '--champagne' },
-    444: { label: 'Relations',  shortLabel: 'REL', colorVar: '--orange'    },
+    media:     { label: 'Media',      shortLabel: 'MED', colorVar: '--burg'      },
+    research:  { label: 'Research',   shortLabel: 'RES', colorVar: '--blue'      },
+    logistics: { label: 'Logistics',  shortLabel: 'LOG', colorVar: '--champagne' },
+    relations: { label: 'Relations',  shortLabel: 'REL', colorVar: '--orange'    },
   };
-  const LIBRARY_IDS = Object.keys(LIBRARY_META).map(Number);
-
-  // Article that feeds the hero welcome block at the top of the page.
-  const HERO_ARTICLE_ID = 40914;
-
-  let sbClient = null;
-  function getSupabaseClient() {
-    if (sbClient) return sbClient;
-    if (!window.supabase) return null;
-    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    return sbClient;
-  }
+  const ART_COLS = 'id,title,excerpt,content,image_url,sector,author_id,views,likes,published_at,created_at';
 
   function escHtml(str) {
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -476,79 +453,20 @@
     document.body.classList.toggle('menu-open', isMenuOpen() || isSearchOpen());
   }
 
-  let _allowedMapPromise = null;
-  function getAllowedArticleMap() {
-    if (_allowedMapPromise) return _allowedMapPromise;
-    _allowedMapPromise = (async () => {
-      const client = getSupabaseClient();
-      const map = new Map();
-      if (!client) return map;
-      try {
-        const { data, error } = await client
-          .from('playlist_items')
-          .select('article_id,playlist_id')
-          .in('playlist_id', LIBRARY_IDS);
-        if (error) throw error;
-        (data || []).forEach(row => {
-          if (!map.has(row.article_id)) map.set(row.article_id, new Set());
-          map.get(row.article_id).add(row.playlist_id);
-        });
-      } catch (err) {
-        console.error('Library lookup failed:', err);
-      }
-      return map;
-    })();
-    return _allowedMapPromise;
-  }
-
-  function sectorMetaForArticle(articleId, allowedMap) {
-    const libs = allowedMap.get(articleId);
-    if (!libs) return null;
-    for (const libId of LIBRARY_IDS) {
-      if (libs.has(libId)) return LIBRARY_META[libId];
-    }
-    return null;
-  }
+  function sectorMetaForArticle(a) { return LIBRARY_META[a.sector] || null; }
 
   async function enrichArticles(rawArticles) {
-    const client = getSupabaseClient();
-    if (!client || !rawArticles.length) {
-      return rawArticles.map(a => ({ ...a, authorName: 'Anonymous', authorPfp: null, imageUrl: null, commentCount: 0 }));
+    const ids = [...new Set(rawArticles.map(a => a.author_id).filter(Boolean))];
+    let profiles = {};
+    if (ids.length) {
+      try {
+        const rows = await api('profiles?select=id,username,full_name,pfp&id=in.(' + ids.join(',') + ')');
+        rows.forEach(p => { profiles[p.id] = p; });
+      } catch (e) { console.warn('Profile lookup failed:', e); }
     }
-
-    const artIds = rawArticles.map(a => a.id);
-    const uids = [...new Set(rawArticles.map(a => a.firebase_user_id).filter(Boolean))];
-
-    let usersByUid = {};
-    if (uids.length) {
-      const { data: users } = await client.from('users').select('firebase_uid,username,full_name,pfp').in('firebase_uid', uids);
-      (users || []).forEach(u => { usersByUid[u.firebase_uid] = u; });
-    }
-
-    let firstImageByArticle = {};
-    const { data: media } = await client
-      .from('media')
-      .select('article_id,url,type,display_order')
-      .in('article_id', artIds)
-      .eq('type', 'image')
-      .order('display_order', { ascending: true });
-    (media || []).forEach(m => {
-      if (!(m.article_id in firstImageByArticle)) firstImageByArticle[m.article_id] = m.url;
-    });
-
-    let commentCounts = {};
-    const { data: comments } = await client.from('comments').select('article_id').in('article_id', artIds);
-    (comments || []).forEach(c => { commentCounts[c.article_id] = (commentCounts[c.article_id] || 0) + 1; });
-
     return rawArticles.map(a => {
-      const u = usersByUid[a.firebase_user_id];
-      return {
-        ...a,
-        authorName: u?.username ? '@' + u.username : (u?.full_name || 'Anonymous'),
-        authorPfp: u?.pfp || null,
-        imageUrl: firstImageByArticle[a.id] || null,
-        commentCount: commentCounts[a.id] || 0,
-      };
+      const u = profiles[a.author_id];
+      return { ...a, authorName: u && u.username ? '@' + u.username : ((u && u.full_name) || 'MedicineBank'), authorPfp: (u && u.pfp) || null, imageUrl: a.image_url || null, commentCount: 0 };
     });
   }
 
@@ -561,9 +479,9 @@
     const avatarHTML = article.authorPfp
       ? '<img src="' + escHtml(article.authorPfp) + '" alt="" />'
       : escHtml(initial);
-    const contentStr = typeof article.content === 'string' ? article.content : JSON.stringify(article.content || '');
-    const excerpt = contentStr.slice(0, 220);
-    const dateStr = formatDate(article.created_at);
+    const contentStr = typeof article.content === 'string' ? article.content : '';
+    const excerpt = (article.excerpt || contentStr).slice(0, 220);
+    const dateStr = formatDate(article.published_at || article.created_at);
     const sectorHTML = sectorMeta
       ? '<span class="feed-card-sector" style="background:var(' + sectorMeta.colorVar + ');">' + escHtml(sectorMeta.shortLabel) + '</span>'
       : '';
@@ -616,23 +534,16 @@
     const heroTitle = document.getElementById('heroTitle');
     const heroDek = document.getElementById('heroDek');
 
-    const client = getSupabaseClient();
-    if (!client) return;
-
     try {
-      const { data: article, error } = await client
-        .from(ARTICLES_TABLE)
-        .select('id,title,content,firebase_user_id,views,likes,created_at')
-        .eq('id', HERO_ARTICLE_ID)
-        .maybeSingle();
-      if (error) throw error;
+      const rows = await api('articles?select=' + ART_COLS + '&status=eq.published&is_hero=eq.true&limit=1');
+      const article = rows && rows[0];
       if (!article) return;
 
       const [enriched] = await enrichArticles([article]);
 
       heroTitle.textContent = enriched.title || 'Welcome to MedicineBank';
-      const contentStr = typeof enriched.content === 'string' ? enriched.content : JSON.stringify(enriched.content || '');
-      heroDek.textContent = contentStr.slice(0, 260) || "Stay up to date with MedicineBank's work across Logistics, Research, Relations and Media.";
+      const contentStr = typeof enriched.content === 'string' ? enriched.content : '';
+      heroDek.textContent = (enriched.excerpt || contentStr).slice(0, 260) || "Stay up to date with MedicineBank's work across Logistics, Research, Relations and Media.";
 
       // Two simple layouts: if the article has an image, the block shows
       // the image with the title/subtext overlaid on top of it; if not,
@@ -657,42 +568,15 @@
   async function loadNewsletterArticles() {
     const stack = document.getElementById('newsletterStack');
     const stateEl = document.getElementById('newsletterState');
-    const client = getSupabaseClient();
-
-    if (!client) {
-      stateEl.textContent = 'Unable to connect — check your connection and reload.';
-      stateEl.classList.add('is-error');
-      return;
-    }
-
     try {
-      const allowedMap = await getAllowedArticleMap();
-      const articleIds = [...allowedMap.keys()];
-
-      if (!articleIds.length) {
+      const articles = await api('articles?select=' + ART_COLS + '&status=eq.published&order=published_at.desc.nullslast&limit=30');
+      if (!articles.length) {
         stateEl.textContent = 'No articles yet.';
         stateEl.classList.remove('is-error');
         return;
       }
-
-      const { data, error } = await client
-        .from(ARTICLES_TABLE)
-        .select('id,title,content,firebase_user_id,views,likes,created_at')
-        .in('id', articleIds)
-        .order('created_at', { ascending: false })
-        .limit(30);
-
-      if (error) throw error;
-
-      const articles = data || [];
-      if (articles.length === 0) {
-        stateEl.textContent = 'No articles yet.';
-        stateEl.classList.remove('is-error');
-        return;
-      }
-
       const enriched = await enrichArticles(articles);
-      stack.innerHTML = enriched.map(a => buildFeedCardHTML(a, sectorMetaForArticle(a.id, allowedMap))).join('');
+      stack.innerHTML = enriched.map(a => buildFeedCardHTML(a, sectorMetaForArticle(a))).join('');
       wireFeedCardClicks(stack);
     } catch (err) {
       console.error('Article load failed:', err);
@@ -733,39 +617,20 @@
   });
 
   async function runSearch(term) {
-    const client = getSupabaseClient();
-    if (!client) {
-      searchResults.innerHTML = '<div class="newsletter-state is-error">Unable to connect — check your connection and reload.</div>';
-      return;
-    }
     const safeTerm = sanitizeForIlike(term);
     if (!safeTerm) {
       searchResults.innerHTML = '<div class="newsletter-state">Keep typing to search.</div>';
       return;
     }
     try {
-      const allowedMap = await getAllowedArticleMap();
-      const allowedIds = [...allowedMap.keys()];
-      if (!allowedIds.length) {
-        searchResults.innerHTML = '<div class="newsletter-state">No searchable articles available right now.</div>';
-        return;
-      }
-      const { data, error } = await client
-        .from(ARTICLES_TABLE)
-        .select('id,title,content,firebase_user_id,views,likes,created_at')
-        .in('id', allowedIds)
-        .or('title.ilike.%' + safeTerm + '%,content.ilike.%' + safeTerm + '%')
-        .order('created_at', { ascending: false })
-        .limit(25);
-      if (error) throw error;
-
-      const articles = data || [];
+      const q = encodeURIComponent('*' + safeTerm + '*');
+      const articles = await api('articles?select=' + ART_COLS + '&status=eq.published&or=(title.ilike.' + q + ',content.ilike.' + q + ')&order=published_at.desc.nullslast&limit=25');
       if (!articles.length) {
         searchResults.innerHTML = '<div class="newsletter-state">No matching articles found.</div>';
         return;
       }
       const enriched = await enrichArticles(articles);
-      searchResults.innerHTML = enriched.map(a => buildFeedCardHTML(a, sectorMetaForArticle(a.id, allowedMap))).join('');
+      searchResults.innerHTML = enriched.map(a => buildFeedCardHTML(a, sectorMetaForArticle(a))).join('');
       wireFeedCardClicks(searchResults);
     } catch (err) {
       console.error('Search failed:', err);
@@ -773,51 +638,6 @@
     }
   }
 
-  async function handleAuthChange(user) {
-    const signedOutEl = document.getElementById('acctSignedOut');
-    const signedInEl = document.getElementById('acctSignedIn');
-    const pfpEl = document.getElementById('acctPfp');
-    const nameEl = document.getElementById('acctName');
-    const substatEl = document.getElementById('acctSubstat');
-
-    if (!user) {
-      signedOutEl.style.display = 'inline-flex';
-      signedInEl.classList.remove('visible');
-      return;
-    }
-
-    signedOutEl.style.display = 'none';
-    signedInEl.classList.add('visible');
-    signedInEl.onclick = () => { window.location.href = 'profile.html'; };
-
-    const client = getSupabaseClient();
-    let profile = null;
-    if (client) {
-      try {
-        const { data } = await client
-          .from('users')
-          .select('username,full_name,pfp')
-          .eq('firebase_uid', user.uid)
-          .maybeSingle();
-        profile = data;
-      } catch (err) {
-        console.warn('Profile lookup failed:', err);
-      }
-    }
-
-    const displayName = (profile && (profile.full_name || profile.username)) || user.displayName || (user.email ? user.email.split('@')[0] : 'Account');
-    nameEl.textContent = displayName;
-    substatEl.textContent = profile && profile.username ? '@' + profile.username : (user.email || '');
-
-    const pfpUrl = (profile && profile.pfp) || user.photoURL || null;
-    if (pfpUrl) {
-      pfpEl.innerHTML = '<img src="' + escHtml(pfpUrl) + '" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
-    } else {
-      pfpEl.textContent = (displayName || '?').trim().charAt(0).toUpperCase();
-    }
-  }
-
-  window.addEventListener('mb-auth-changed', (e) => { handleAuthChange(e.detail.user); });
 
   const THEME_KEY = 'mb_theme';
   const THEME_CLASSES = ['theme-light', 'theme-dark'];
@@ -963,6 +783,20 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var f = document.getElementById('nlForm'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = document.getElementById('nlEmail').value.trim(), msg = document.getElementById('nlMsg'), b = document.getElementById('nlBtn');
+    if (!/^\S+@\S+\.\S+$/.test(em)) { msg.textContent = 'Enter a valid email address.'; return; }
+    b.disabled = true;
+    window.MB_BACKEND.subscribe(em, 'home').then(function () { msg.textContent = 'Thanks, you are subscribed.'; f.reset(); })
+      .catch(function (err) { msg.textContent = /409|23505/.test(String(err.message)) ? 'You are already subscribed.' : 'Could not subscribe right now. Please try again.'; })
+      .then(function () { b.disabled = false; });
+  });
 })();
 </script>
 </body>
