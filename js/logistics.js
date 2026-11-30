@@ -626,6 +626,17 @@
           '&body=' +
           body;
 
+        if (window.MB_BACKEND) {
+          var typeSel = document.getElementById('suggestType');
+          var ctEl = document.getElementById('suggestContact');
+          var dEl = document.getElementById('suggestDetails');
+          window.MB_BACKEND.insert('logistics_suggestions', {
+            suggestion_type: typeSel ? typeSel.value : null,
+            tool_name: nameVal,
+            details: dEl ? dEl.value.trim() : '',
+            contact: ctEl && ctEl.value.trim() ? ctEl.value.trim() : null
+          }).catch(function () { /* mailto below is the fallback */ });
+        }
         notifyToast(DATA.messages.sentToast);
         window.location.href = mailtoUrl;
       });
